@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beasiswa - Santri Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/7.2.1/css/flag-icons.min.css" />
+    <style>
+      .santri-hub-teal {
+        background-color: #12b3a9;
+        /* --- TAMBAHKAN INI --- */
+        .font-emoji {
+          font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+        }
+        /* --- AKHIR TAMBAHAN --- */
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "santri-hub-dark": "#00505a",
+              "santri-hub-teal": "#14b8a6",
+              "santri-hub-light-teal": "#12B3A9",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="font-sans">
+    <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+          <div class="flex items-center space-x-2">
+            <img class="w-20" src="img/Logo santrihub.png" alt="Santri Hub" />
+          </div>
+
+          <nav id="navbar" class="hidden md:flex space-x-8">
+            <a href="home.html" class="hover:text-teal-500 font-bold">Home</a>
+            <a href="kampus.html" class="hover:text-teal-400 font-bold">Kampus</a>
+            <a href="jalurmasuk.html" class="hover:text-teal-500 font-bold">Jalur Masuk</a>
+            <a href="beasiswa.html" class="text-teal-500 font-bold">Beasiswa</a>
+            <a href="blog.html" class="hover:text-teal-500 font-bold">Blog</a>
+            <div class="relative group">
+              <div class="flex items-center hover:text-teal-500 transition-colors cursor-pointer font-bold">
+                <span>Layanan</span>
+                <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
+              </div>
+              <div class="absolute left-0 mt-2 w-60 bg-santri-hub-dark text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                <a href="#" class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors"> Grup & Konsultasi Beasiswa </a>
+              </div>
+            </div>
+            <a href="#" class="hover:text-custom-teal font-bold">Kontak Kami</a>
+          </nav>
+
+          <div class="hidden md:flex items-center space-x-4">
+            <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+              <i class="fa-solid fa-handshake text-teal-500"></i>
+              <span>Donasi</span>
+            </button>
+            <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+          </div>
+
+          <div class="md:hidden">
+            <button id="menu-btn" class="text-white focus:outline-none">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="absolute w-full bg-[#00505a] hidden flex flex-col space-y-3 p-4 md:hidden shadow-lg">
+        <a href="index.html" class="text-white hover:text-teal-200 font-semibold">Home</a>
+        <a href="kampus.html" class="text-teal-200 font-semibold">Kampus</a>
+        <a href="jalurmasuk.html" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
+        <a href="beasiswa.html" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
+        <a href="#" class="text-white hover:text-teal-200 font-semibold">Blog</a>
+        <a href="#" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
+        <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
+        <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+          <i class="fa-solid fa-handshake text-teal-500"></i>
+          <span>Donasi</span>
+        </button>
+        <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+      </div>
+    </header>
+
+    <section class="relative w-full h-[60vh] bg-cover bg-center" style="background-image: url('img/scholarship-money-grad-cap.jpeg')">
+      <div class="absolute inset-0 bg-black/70"></div>
+      <div class="relative flex flex-col items-center justify-center h-full text-center text-white px-4">
+        <img src="img/Logo santrihub.png" alt="Santri Hub" class="w-28 md:w-32 mb-3" />
+        <h1 class="text-3xl md:text-4xl font-bold">Temukan Peluang Beasiswa</h1>
+        <h1 class="text-3xl md:text-4xl font-bold text-center">Impianmu</h1>
+        <p class="text-lg">Jelajahi ratusan beasiswa S1, S2, dan S3 dari seluruh dunia. Mulai langkahmu menuju masa depan yang lebih cerah.</p>
+      </div>
+    </section>
+
+    <section class="flex justify-center mt-8 px-4 space-x-3">
+      <div class="bg-white shadow-lg outline-gray-500 rounded-2xl p-4 md:p-6 flex flex-col md:flex-row items-center gap-4 w-full max-w-6xl">
+        <input id="searchInput" type="text" placeholder="Nama Beasiswa..." class="w-full md:flex-1 border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <select id="statusFilter" class="w-full md:w-auto border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <option value="">Status</option>
+          <option value="Buka">Buka</option>
+          <option value="Segera">Segera</option>
+          <option value="Tutup">Tutup</option>
+        </select>
+        <select id="kategoriFilter" class="w-full md:w-auto border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <option value="">Kategori</option>
+          <option value="Dalam Negeri">Dalam Negeri</option>
+          <option value="Luar Negeri">Luar Negeri</option>
+        </select>
+        <select id="negaraFilter" class="w-full md:w-auto border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <option value="">Negara</option>
+          <option value="Indonesia">Indonesia</option>
+          <option value="Jepang">Jepang</option>
+        </select>
+        <select id="pendaftaranFilter" class="w-full md:w-auto border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <option value="">Pendaftaran</option>
+          <option value="Januari">Januari</option>
+          <option value="Februari">Februari</option>
+          <option value="Maret">Maret</option>
+          <option value="April">April</option>
+          <option value="Mei">Mei</option>
+          <option value="Juni">Juni</option>
+          <option value="Juli">Juli</option>
+          <option value="Agustus">Agustus</option>
+          <option value="September">September</option>
+          <option value="Oktober">Oktober</option>
+          <option value="November">November</option>
+          <option value="Desember">Desember</option>
+        </select>
+        <select id="pendidikanFilter" class="w-full md:w-auto border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <option value="">Pendidikan</option>
+          <option value="SD">SD</option>
+          <option value="SMP">SMP</option>
+          <option value="SMA">SMA</option>
+          <option value="D1">D1</option>
+          <option value="D2">D2</option>
+          <option value="D3">D3</option>
+          <option value="D4">D4</option>
+          <option value="S1">S1</option>
+          <option value="S2">S2</option>
+          <option value="S3">S3</option>
+          <option value="Tidak ada">Tidak Ada</option>
+          <option value="Profesi/Spesialis">Profesi/Spesialis</option>
+        </select>
+        <button id="resetButton" class="bg-red-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-red-600 flex items-center justify-center gap-2">
+          <span>Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div onclick="window.location.href='detail_beasiswa.html';" id="beasiswaContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-center"></div>
+      </div>
+
+      <div id="paginationControls" class="mt-10 w-full max-w-4xl mx-auto">
+        <div id="paginationSummary" class="text-sm text-center text-gray-500 mb-2"></div>
+        <div id="paginationAction" class="flex flex-col sm:flex-row justify-between items-center gap-4"></div>
+      </div>
+    </section>
+
+    <script>
+      // --- Data Beasiswa ---
+      const beasiswaData = [
+        // ... (data beasiswa Anda tetap sama, tidak perlu diubah)
+        {
+          nama: "Beasiswa Astra",
+          img: "img/Beasiswa-AStra-1.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "1 Apr 2026",
+          tanggalSelesai: "31 Dec 2026",
+          jenjang: "S1",
+          views: "3.2k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "Beasiswa Gongbu",
+          img: "img/Beasiswa-Gongbu.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "26 Aug 2025",
+          tanggalSelesai: "30 Nov 2025",
+          jenjang: "SMA, D1, D2, D4, S1, S2",
+          views: "3.9k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "KIP Kuliah",
+          img: "img/KIP-Kuliah.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "4 Feb 2026",
+          tanggalSelesai: "31 Okt 2026",
+          jenjang: "D4/S1",
+          views: "2.8k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "Beasiswa Ajinomoto",
+          img: "img/Beasiswa-Ajinomoto.png",
+          kategori: "Luar Negeri",
+          tanggalMulai: "3 Jan 2025",
+          tanggalSelesai: "9 Mar 2025",
+          jenjang: "S1",
+          views: "1.5k",
+          negara: "Jepang",
+        },
+        {
+          nama: "Beasiswa Cahaya Prestasi",
+          img: "img/Beasiswa-Cahaya-Prestasi.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "21 Jun 2025",
+          tanggalSelesai: "01 Des 2025",
+          jenjang: "SD, SMP, SMA, D4, S1",
+          views: "1.5k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "Beasiswa Cipta Pelita",
+          img: "img/Beasiswa-Cipta-Pelita.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "28 Jul 2025",
+          tanggalSelesai: "31 Okt 2025",
+          jenjang: "SMA, D1, D2, D3, D4, S1, S2",
+          views: "5.1k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "Beasiswa DMH Academy   ",
+          img: "img/Beasiswa-DMH-Academy.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "31 Jul 2025",
+          tanggalSelesai: "31 Okt 2025",
+          jenjang: "SMP, SMA, D3, D4, S1",
+          views: "10.5k",
+          negara: "Indonesia",
+        },
+        // ... (data beasiswa Anda berakhir di sini)
+        {
+          nama: "Beasiswa Eduzi",
+          img: "img/Beasiswa-Eduzi.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "10 Aug 2025",
+          tanggalSelesai: "30 Nov 2025",
+          jenjang: "SMA, D3, D4, S1",
+          views: "4.2k",
+          negara: "Indonesia",
+        },
+      ];
+
+      const flagMap = {
+        Indonesia: "id",
+        Indoenesia: "id",
+        Jepang: "jp",
+      };
+
+      function getFlagCode(negara) {
+        return flagMap[negara] || "xx";
+      }
+      // --- Logika Proses Tanggal & Status ---
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const monthNameToIndex = {
+        Jan: 0,
+        Feb: 1,
+        Mar: 2,
+        Apr: 3,
+        Mei: 4,
+        Jun: 5,
+        Jul: 6,
+        Agu: 7,
+        Sep: 8,
+        Okt: 9,
+        Nov: 10,
+        Des: 11,
+        Januari: 0,
+        Februari: 1,
+        Maret: 2,
+        April: 3,
+        Juni: 5,
+        Juli: 6,
+        Agustus: 7,
+        September: 8,
+        Oktober: 9,
+        November: 10,
+        Desember: 11,
+      };
+
+      function parseDate(dateString) {
+        if (!dateString) return null;
+        const parts = dateString.split(" ");
+        if (parts.length < 3) return null;
+        const day = parseInt(parts[0], 10);
+        const monthIndex = monthNameToIndex[parts[1]];
+        const year = parseInt(parts[2], 10);
+        if (!isNaN(day) && monthIndex !== undefined && !isNaN(year)) {
+          return new Date(year, monthIndex, day);
+        }
+        return null;
+      }
+
+      const processedBeasiswaData = beasiswaData.map((item) => {
+        const startDate = parseDate(item.tanggalMulai);
+        const endDate = parseDate(item.tanggalSelesai);
+        let dynamicStatus = "Tutup";
+        if (startDate && endDate) {
+          if (today < startDate) {
+            dynamicStatus = "Segera";
+          } else if (today >= startDate && today <= endDate) {
+            dynamicStatus = "Buka";
+          }
+        }
+        return { ...item, startDate, endDate, dynamicStatus };
+      });
+
+      // --- State untuk Pagination ---
+      let currentPage = 1;
+      let itemsPerPage = 8; // Default item per halaman
+      let filteredData = [];
+
+      // --- DOM Elements ---
+      const beasiswaContainer = document.getElementById("beasiswaContainer");
+      const searchInput = document.getElementById("searchInput");
+      const statusFilter = document.getElementById("statusFilter");
+      const kategoriFilter = document.getElementById("kategoriFilter");
+      const pendidikanFilter = document.getElementById("pendidikanFilter");
+      const negaraFilter = document.getElementById("negaraFilter");
+      const resetButton = document.getElementById("resetButton");
+      const pendaftaranFilter = document.getElementById("pendaftaranFilter");
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const paginationControls = document.getElementById("paginationControls");
+
+      // --- GANTI SELURUH FUNGSI renderBeasiswa ANDA DENGAN INI ---
+      function renderBeasiswa(data) {
+        beasiswaContainer.innerHTML = "";
+        if (data.length === 0) {
+          beasiswaContainer.innerHTML = `<p class="text-center text-gray-500 col-span-full">Tidak ada beasiswa ditemukan.</p>`;
+          paginationControls.innerHTML = "";
+          return;
+        }
+        data.forEach((item) => {
+          const kategoriColor = item.kategori === "Dalam Negeri" ? "bg-blue-600" : "bg-orange-500";
+          const statusColor = item.dynamicStatus === "Buka" ? "bg-yellow-400 text-black" : item.dynamicStatus === "Segera" ? "bg-blue-500 text-white" : "bg-red-500 text-white";
+
+          const flagCode = getFlagCode(item.negara);
+
+          const html = `
+    <div class="bg-white rounded-lg shadow-md overflow-hidden font-sans transition-transform duration-300 hover:-translate-y-2 flex flex-col h-full">
+      
+      <div class="relative h-48 p-3"> 
+        <img src="${item.img}" alt="Logo ${item.nama}" class="h-full w-full "> 
+        
+        <span class="absolute top-0 left-0 ${statusColor} text-[11px] font-bold px-3 py-1.5 rounded-br-xl z-10">${item.dynamicStatus}</span>
+<span class="absolute top-0 right-0 ${kategoriColor} text-white text-[11px] font-bold px-3 py-1.5 rounded-bl-xl z-10">${item.kategori}</span>
+        
+        <span class="absolute bottom-3 left-2.5 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">${item.jenjang}</span>
+        <div class="absolute bottom-3 right-2 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>${item.views}</span></div>
+      </div>
+      
+      <div class="p-3 grid grid-rows-[auto_1fr] flex-grow">
+        
+        <div class="flex justify-center items-center gap-1 text-xs -mt-4 mb-2">
+            <div class="flex items-center gap-1 bg-blue-100 text-blue-700 px-1 py-1 rounded-md font-medium">
+                <i class="fa-regular fa-calendar"></i>
+                <span>${item.tanggalMulai}</span>
+            </div>
+            <div class="flex items-center gap-1 bg-red-100 text-red-700 px-1 py-1 rounded-md font-medium">
+                <i class="fa-solid fa-calendar-xmark"></i>
+                <span>${item.tanggalSelesai}</span>
+            </div>
+        </div>
+
+        <div class="bg-[#00505a] text-white rounded-md p-3 text-center flex flex-col justify-center">
+            <h3 class="font-bold text-base">${item.nama}</h3>
+            
+            <div class="flex justify-center items-center gap-2 mt-1">
+              <span class="fi fi-${flagCode} text-xs"></span> 
+              <span class="text-sm font-light">${item.negara}</span>
+            </div>
+        </div>
+        </div>
+    </div>`;
+          beasiswaContainer.innerHTML += html;
+        });
+      }
+
+      // --- FUNGSI BARU: Menampilkan halaman & pagination ---
+      function displayPage() {
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const paginatedItems = filteredData.slice(startIndex, endIndex);
+
+        renderBeasiswa(paginatedItems);
+        setupPagination(filteredData.length);
+      }
+
+      // --- FUNGSI BARU: Mengatur kontrol pagination ---
+      // --- FUNGSI BARU: Untuk handle input lompat halaman ---
+      function goToPage(event, totalPages) {
+        // Cek jika tombol yang ditekan adalah "Enter"
+        if (event.key === "Enter") {
+          const pageNumber = parseInt(event.target.value);
+          // Validasi input: harus angka, antara 1 dan total halaman
+          if (pageNumber && pageNumber >= 1 && pageNumber <= totalPages) {
+            currentPage = pageNumber;
+            displayPage();
+          } else {
+            // Jika tidak valid, kembalikan nilai input ke halaman saat ini
+            event.target.value = currentPage;
+          }
+        }
+      }
+
+      function setupPagination(totalItems) {
+        const summaryContainer = document.getElementById("paginationSummary");
+        const actionContainer = document.getElementById("paginationAction");
+
+        summaryContainer.innerHTML = "";
+        actionContainer.innerHTML = "";
+
+        const totalPages = Math.ceil(totalItems / itemsPerPage);
+        if (totalPages <= 0) return;
+
+        const pageNav = document.createElement("div");
+        pageNav.className = "flex items-center gap-2 text-sm";
+
+        const prevButton = document.createElement("button");
+        prevButton.innerHTML = `<i class="fa-solid fa-angle-left"></i>`;
+        prevButton.className = "px-3 py-1 border rounded-lg hover:bg-teal-500 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed";
+        prevButton.disabled = currentPage === 1;
+        prevButton.onclick = () => {
+          if (currentPage > 1) {
+            currentPage--;
+            displayPage();
+          }
+        };
+        pageNav.appendChild(prevButton);
+
+        const pageButtonsContainer = document.createElement("div");
+        pageButtonsContainer.className = "flex items-center gap-1";
+
+        for (let i = 1; i <= totalPages; i++) {
+          const pageButton = document.createElement("button");
+          pageButton.innerHTML = i;
+
+          let classes = "px-3 py-1 border rounded-lg ";
+          if (i === currentPage) {
+            classes += "bg-teal-500 text-white cursor-default";
+          } else {
+            classes += "bg-white text-gray-700 hover:bg-teal-500 hover:text-white";
+          }
+          pageButton.className = classes;
+
+          pageButton.onclick = () => {
+            if (i !== currentPage) {
+              currentPage = i;
+              displayPage();
+            }
+          };
+          pageButtonsContainer.appendChild(pageButton);
+        }
+        pageNav.appendChild(pageButtonsContainer);
+
+        const nextButton = document.createElement("button");
+        nextButton.innerHTML = `<i class="fa-solid fa-angle-right"></i>`;
+        nextButton.className = "px-3 py-1 border rounded-lg hover:bg-teal-500 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed";
+        nextButton.disabled = currentPage === totalPages;
+        nextButton.onclick = () => {
+          if (currentPage < totalPages) {
+            currentPage++;
+            displayPage();
+          }
+        };
+        pageNav.appendChild(nextButton);
+
+        const itemsPerPageSelect = document.createElement("div");
+        itemsPerPageSelect.className = "flex items-center gap-2 text-sm";
+        itemsPerPageSelect.innerHTML = `
+        <span>Tampilkan:</span>
+        <select id="itemsPerPage" class="border rounded-lg px-2 py-1"> <option value="20" ${itemsPerPage === 20 ? "selected" : ""}>20</option>
+            <option value="50" ${itemsPerPage === 50 ? "selected" : ""}>50</option>
+            <option value="75" ${itemsPerPage === 75 ? "selected" : ""}>75</option>
+        </select>
+    `;
+
+        actionContainer.appendChild(pageNav);
+        actionContainer.appendChild(itemsPerPageSelect);
+
+        document.getElementById("itemsPerPage").onchange = (e) => {
+          itemsPerPage = parseInt(e.target.value);
+          currentPage = 1;
+          displayPage();
+        };
+      }
+
+      function filterBeasiswa() {
+        const keyword = searchInput.value.toLowerCase();
+        const status = statusFilter.value;
+        const kategori = kategoriFilter.value;
+        const negara = negaraFilter.value;
+        const pendidikan = pendidikanFilter.value;
+        const pendaftaran = pendaftaranFilter.value;
+
+        const hasil = processedBeasiswaData
+          .filter((item) => {
+            const statusMatch = !status || item.dynamicStatus === status;
+            const namaMatch = item.nama.toLowerCase().includes(keyword);
+            const kategoriMatch = !kategori || item.kategori === kategori;
+            const negaraMatch = !negara || item.negara === negara;
+            const pendidikanMatch = !pendidikan || item.jenjang.toLowerCase().includes(pendidikan.toLowerCase());
+            let pendaftaranMatch = true;
+            if (pendaftaran) {
+            }
+            return namaMatch && statusMatch && kategoriMatch && negaraMatch && pendidikanMatch && pendaftaranMatch;
+          })
+          .sort((a, b) => {
+            const groupA = a.dynamicStatus === "Buka" || a.dynamicStatus === "Segera" ? 1 : 2;
+            const groupB = b.dynamicStatus === "Buka" || b.dynamicStatus === "Segera" ? 1 : 2;
+
+            if (groupA !== groupB) {
+              return groupA - groupB;
+            }
+            if (a.endDate && !b.endDate) return -1;
+            if (!a.endDate && b.endDate) return 1;
+            if (!a.endDate && !b.endDate) return 0;
+            return a.endDate - b.endDate;
+          });
+
+        filteredData = hasil;
+        currentPage = 1;
+        displayPage();
+      }
+
+      searchInput.addEventListener("input", filterBeasiswa);
+      statusFilter.addEventListener("change", filterBeasiswa);
+      kategoriFilter.addEventListener("change", filterBeasiswa);
+      negaraFilter.addEventListener("change", filterBeasiswa);
+      pendidikanFilter.addEventListener("change", filterBeasiswa);
+      pendaftaranFilter.addEventListener("change", filterBeasiswa);
+
+      resetButton.addEventListener("click", () => {
+        searchInput.value = "";
+        statusFilter.value = "";
+        kategoriFilter.value = "";
+        negaraFilter.value = "";
+        pendaftaranFilter.value = "";
+        pendidikanFilter.value = "";
+
+        filterBeasiswa();
+      });
+      if (menuBtn) {
+        menuBtn.addEventListener("click", () => {
+          if (mobileMenu) {
+            mobileMenu.classList.toggle("hidden");
+            const isOpen = !mobileMenu.classList.contains("hidden");
+            if (isOpen) {
+              menuBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            } else {
+              menuBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>`;
+            }
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        filterBeasiswa();
+      });
+    </script>
+
+    <section>
+        <div class="w-full relative">
+          <!-- Gambar untuk HP -->
+          <img src="img/banner2.png" alt="Santri Hub Mobile" class="block md:hidden w-full px-2 py-2 mx-auto animate-float-normal" />
+
+          <!-- Gambar untuk Laptop -->
+          <img src="img/banner.png" alt="Santri Hub Desktop" class="hidden md:block mx-auto max-w-6xl w-full rounded-lg shadow-lg object-cover animate-float-normal" />
+        </div>
+      </section>
+
+    <footer class="bg-[#00505a] text-white mt-4">
+      <div class="container mx-auto px-4 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div>
+            <h3 class="text-2xl font-bold">Santri Hub</h3>
+            <p class="mt-3 text-gray-400">Platform Informasi Kampus, Jalur Masuk, dan Beasiswa Terlengkap di Indonesia, serta Menyediakan Bimbingan Masuk Kampus & Beasiswa Impian kamu.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold">Informasi Penting</h4>
+            <ul class="mt-4 space-y-2">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white inline-flex items-center"> <i class="fa-solid fa-school mr-2"></i>Kampus </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white inline-flex items-center"> <i class="fa-solid fa-signs-post mr-2"></i>Jalur Masuk </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white inline-flex items-center"> <i class="fa-solid fa-graduation-cap mr-2"></i>Beasiswa </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold">Bantuan</h4>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white">Hubungi Kami</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white">Kebijakan Privasi</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-lg font-semibold">Subscribe</h4>
+            <p class="mt-4 text-gray-400">Dapatkan info terbaru langsung di email Anda.</p>
+            <div class="mt-4 flex">
+              <input type="email" placeholder="Email Anda" class="w-full bg-gray-700 text-white px-4 py-2 rounded-l-md focus:outline-none focus:ring-2 focus:ring-teal-500" />
+
+              <button class="bg-teal-600 text-white px-4 py-2 rounded-r-md hover:bg-teal-700 transition-colors">Kirim</button>
+            </div>
+
+            <div class="mt-6">
+              <h5 class="text-lg font-semibold mb-3">Ikuti Kami</h5>
+              <div class="flex space-x-5">
+                <!-- Facebook -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
+                  <span class="sr-only">Facebook</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <!-- Instagram -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+                  <span class="sr-only">Instagram</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.217.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122s-.013 3.056-.06 4.122c-.05 1.065-.218 1.79-.465 2.428a4.908 4.908 0 0 1-1.153 1.772 4.908 4.908 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06s-3.056-.013-4.122-.06c-1.065-.05-1.79-.218-2.428-.465a4.908 4.908 0 0 1-1.772-1.153 4.908 4.908 0 0 1-1.153-1.772c-.247-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12s.013-3.056.06-4.122c.05-1.065.218-1.79.465-2.428a4.908 4.908 0 0 1 1.153-1.772A4.908 4.908 0 0 1 5.45 2.525c.637-.247 1.363-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 1.802c-2.67 0-2.987.01-4.042.059-1.03.048-1.63.208-2.12.42-.52.217-.958.5-1.387 1.002-.45.43-.785.867-1.002 1.387-.213.49-.372 1.09-.42 2.12-.048 1.054-.059 1.372-.059 4.042s.01 2.987.059 4.042c.048 1.03.208 1.63.42 2.12.217.52.5 1.03.95 1.48s.96.73 1.48.95c.49.213 1.09.372 2.12.42 1.054.048 1.372.059 4.042.059s2.987-.01 4.042-.059c1.03-.048 1.63-.208 2.12-.42.52-.217 1.03-.5 1.48-.95s.73-.96.95-1.48c.213-.49.372-1.09.42-2.12.048-1.054.059-1.372.059-4.042s-.01-2.987-.059-4.042c-.048-1.03-.208-1.63-.42-2.12-.217-.52-.5-1.03-.95-1.48s-.96-.73-1.48-.95c-.49-.213-1.09-.372-2.12-.42C14.987 3.813 14.67 3.802 12 3.802zm0 2.953c-2.828 0-5.12 2.292-5.12 5.12s2.292 5.12 5.12 5.12 5.12-2.292 5.12-5.12-2.292-5.12-5.12-5.12zm0 8.44a3.32 3.32 0 1 1 0-6.64 3.32 3.32 0 0 1 0 6.64zm4.11-8.23a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <!-- Twitter -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter">
+                  <span class="sr-only">Twitter</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M22.46 6c-.77.34-1.6.57-2.46.67.89-.53 1.57-1.37 1.89-2.36-.83.49-1.75.85-2.72 1.04C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.27 0 .34.04.67.11.98-3.56-.18-6.72-1.89-8.84-4.48-.37.63-.58 1.37-.58 2.15 0 1.48.75 2.79 1.9 3.55-.7-.02-1.36-.21-1.94-.53v.05c0 2.07 1.47 3.8 3.42 4.19-.36.1-.74.15-1.13.15-.27 0-.54-.03-.8-.08.54 1.7 2.12 2.93 4 2.97-1.46 1.14-3.3 1.82-5.3 1.82-.34 0-.68-.02-1.01-.06 1.89 1.21 4.12 1.92 6.56 1.92 7.88 0 12.2-6.54 12.2-12.2 0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.22z"
+                    />
+                  </svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
+                  <span class="sr-only">LinkedIn</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-11.5 6.5H4V18h3.5V9.5zm-1.75-2.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5zM18 9.5V18h-3.5v-4.25c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36V18H7.79V9.5h3.37v1.54h.05c.46-.88 1.59-1.8 3.33-1.8 3.56 0 4.22 2.34 4.22 5.39V18H18v-8.5z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <!-- TikTok -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="TikTok">
+                  <span class="sr-only">TikTok</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-2.4.03-4.66-1.25-5.88-3.35-1.14-1.93-1.2-4.32-.14-6.38 1.1-2.14 3.28-3.57 5.72-3.62 2.33-.04 4.54 1.25 5.72 3.39v-4.04c-.01-1.21-.1-2.41-.23-3.61-.22-2.09-.83-4.14-2.02-5.83-.02-.02-.03-.04-.05-.05C13.69.07 13.11.02 12.53.02zM12 10.36c-1.07 0-2.14.01-3.21 0-.05.88.24 1.78.83 2.51 1.05 1.28 2.8 1.63 4.31 1.02.73-.29 1.3-.82 1.64-1.52.24-.49.38-1.03.4-1.58-.02-1.12-.5-2.21-1.37-2.92-.6-.5-1.3-.77-2.04-.77-.02 0-.04 0-.06.01z"
+                    />
+                  </svg>
+                </a>
+                <!-- YouTube -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
+                  <span class="sr-only">YouTube</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M19.615 7.197c.468.196.864.592.98 1.11.12.52.12 1.58.12 3.693s0 3.173-.12 3.693c-.116.518-.512.914-1.06 1.11-.548.197-2.18.197-6.535.197s-5.987 0-6.535-.197c-.548-.196-.944-.592-1.06-1.11C2 15.58 2 14.52 2 12s0-3.173.12-3.693c.116-.518.512-.914 1.06-1.11C3.727 7 5.358 7 9.713 7s5.987 0 6.535.197zM9.75 14.31l6-2.31-6-2.31v4.62z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-center items-center text-center md:text-left">
+          <p class="text-gray-400">&copy; 2022 Santri Inovasi Indonesia.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
