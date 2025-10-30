@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Santri Hub Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ/cn6/iR1G4O7Nf2QjDOfEaI/W2Jm08J3Bw6A9/p6k1E6oV9j+k3+T9r5x+Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Menggunakan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Mencegah scrollbar saat animasi awal */
+        }
+        /* Definisikan warna kustom untuk digunakan di Tailwind jika diperlukan */
+        .bg-santri-hub-dark {
+            background-color: #00505a;
+        }
+        /* Animasi Kustom */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Kelas Helper untuk Animasi dengan Delay */
+        .animated-item {
+            opacity: 0; /* Mulai dari tidak terlihat */
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <div class="flex min-h-screen">
+      <!-- Kolom Kiri (Gambar Latar Belakang) - Hanya tampil di layar besar -->
+      <div id="info-column" class="bg-[#00505A] info-panel-bg hidden lg:block lg:w-1/2 text-white p-12 xl:p-16">
+        <div class= "h-full max-w-lg mx-auto">
+          <div class="mb-12 flex flex-col items-start text-left">
+            <img src="img/logo santri hubb.png " class="w-40 rounded-full" alt="">
+            <h1 class="text-2xl xl:text-3xl font-bold leading-tight mt-6">SantriHub Siap Mendampingi Santri Masuk Kampus Favorit</h1>
+            <p class="mt-1 text-md text-[#E0F2F1]">Mari Bergabung dengan SantriHub</p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-graduation-cap text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">01. Konsultasi Kampus & Jurusan Impian</h3>
+                <p class="text-sm text-[#E0F2F1]">Dapatkan rekomendasi kampus dan jurusan sesuai impianmu.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-book-open-reader text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">02. Bimbingan Belajar & Try Out</h3>
+                <p class="text-sm text-[#E0F2F1]">Akses ratusan video kelas dan latihan soal intensif.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-users text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">03. SantriHub Community</h3>
+                <p class="text-sm text-[#E0F2F1]">Terhubung dengan jaringan santri dan alumni se-Indonesia.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-award text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">04. Konsultasi Beasiswa</h3>
+                <p class="text-sm text-[#E0F2F1]">Panduan lengkap mendapatkan beasiswa impianmu.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-flask-vial text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">05. Konsultasi Riset</h3>
+                <p class="text-sm text-[#E0F2F1]">Bimbingan untuk karya ilmiah dan proyek penelitian.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <!-- Kolom Kanan (Form Registrasi) -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
+    <div class="w-full max-w-md">
+        <div class="animated-item mb-6 flex items-center ">
+            <img class="w-24 mx-auto lg:mx-0" src="img/Logo santrihub.png" alt="Logo Santri Hub" />
+        </div>
+
+        <div class="text-center lg:text-left mb-4">
+            <h1 class="animated-item text-3xl  sm:text-lg font-bold text-gray-800">Daftar Akun ke Santri Hub</h1>
+        <p class="animated-item text-sm text-gray-500 mt-2">Lengkapi data diri Anda untuk menyelesaikan pendaftaran.</p>
+        </div>
+
+        <div class="animated-item mb-6 w-full p-3.5 border border-gray-200 rounded-lg bg-gray-50 flex items-center gap-3">
+            <div class="flex-shrink-0 w-10 h-8 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-semibold">
+                
+            </div>
+            <div>
+                <p class="font-semibold text-gray-800">Nama dari Google</p>
+                <p class="text-sm text-gray-500">email.google@gmail.com</p>
+            </div>
+        </div>
+
+
+<form id="registrationForm" class="space-y-4">
+    <div class="animated-item">
+        <label for="fullName" class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <i class="fa-solid fa-user text-gray-400 w-5"></i>
+            </span>
+            <input type="text" id="fullName" name="fullName" value="" placeholder="Masukkan nama lengkap" required
+                class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow">
+        </div>
+    </div>
+
+    <div class="animated-item">
+        <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <i class="fa-solid fa-envelope text-gray-400 w-5"></i>
+            </span>
+            <input type="email" id="email" name="email" value="email.google@gmail.com" required readonly
+                class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed">
+        </div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="animated-item">
+            <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">Buat Password</label>
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                    <i class="fa-solid fa-key text-gray-400 w-5"></i>
+                </span>
+                <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" required
+                    class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow">
+            </div>
+        </div>
+        
+        <div class="animated-item">
+            <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-1">Konfirmasi Password</label>
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                    <i class="fa-solid fa-key text-gray-400 w-5"></i>
+                </span>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Ulangi password" required
+                    class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow">
+            </div>
+            <p id="passwordError" class="text-red-500 text-xs mt-1 hidden">Password tidak cocok.</p>
+        </div>
+    </div>
+
+    <div class="animated-item">
+        <label for="jenjang" class="block text-sm font-semibold text-gray-700 mb-1">Jenjang Pendidikan</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                <i class="fa-solid fa-user-graduate text-gray-400 w-5"></i>
+            </span>
+            <select id="jenjang" name="jenjang" required
+                class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow appearance-none bg-white">
+                <option value="" disabled selected>Pilih jenjang pendidikan</option>
+                <option value="d3">D3</option>
+                <option value="s1">S1 (Sarjana)</option>
+                <option value="s2">S2 (Magister)</option>
+                <option value="s3">S3 (Doktor)</option>
+            </select>
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
+            </span>
+        </div>
+    </div>
+
+    <div class="animated-item">
+        <label for="fakultas" class="block text-sm font-semibold text-gray-700 mb-1">Fakultas</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+               <i class="fa-solid fa-building-columns text-gray-400 w-5"></i>
+            </span>
+            <select id="fakultas" name="fakultas" required
+                class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow appearance-none bg-white">
+                <option value="" disabled selected>Pilih fakultas</option>
+                <option value="teknik">Fakultas Teknik</option>
+                <option value="ekonomi">Fakultas Ekonomi dan Bisnis</option>
+                <option value="mipa">Fakultas MIPA</option>
+                <option value="hukum">Fakultas Hukum</option>
+                <option value="kedokteran">Fakultas Kedokteran</option>
+                <option value="lainnya">Lainnya</option>
+            </select>
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
+            </span>
+        </div>
+    </div>
+</form>
+
+            <div class="animated-item pt-2">
+                <button type="submit"
+                    class="w-full bg-[#00505a] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] transition-all duration-300 ease-in-out transform hover:scale-[1.02]">
+                    Selesaikan Pendaftaran
+                </button>
+            </div>
+        </form>
+
+        <p class="animated-item text-center text-sm text-gray-600 mt-8">
+            Sudah punya akun? <a href="login.html" class="font-semibold text-[#00505a] hover:underline">Masuk di sini</a>.
+        </p>
+    </div>
+</div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 transition-opacity duration-300">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-sm mx-auto text-center transform transition-all scale-95 opacity-0" id="modal-content">
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
+                <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg leading-6 font-medium text-gray-900 mt-4">Pendaftaran Berhasil!</h3>
+            <div class="mt-2 px-7 py-3">
+                <p class="text-sm text-gray-500">Akun Anda telah berhasil dibuat. Anda akan diarahkan ke halaman dashboard.</p>
+            </div>
+            <div class="mt-4">
+                <button id="closeModal" type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-[#00505a] text-base font-medium text-white hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] sm:text-sm">
+                    Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animation logic
+            const itemsToAnimate = document.querySelectorAll(".animated-item");
+            const imageColumn = document.getElementById("image-column");
+
+            if (imageColumn) {
+                imageColumn.style.opacity = "0";
+                setTimeout(() => {
+                    imageColumn.style.transition = "opacity 0.7s ease-out";
+                    imageColumn.style.opacity = "1";
+                }, 100);
+            }
+
+            itemsToAnimate.forEach((item, index) => {
+                item.style.animationDelay = `${index * 100 + 300}ms`;
+                item.classList.add("animate-fade-in-up");
+            });
+
+            setTimeout(() => {
+                document.body.style.overflow = "auto";
+            }, 1000);
+            
+            // Form logic
+            const form = document.getElementById('registrationForm');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const passwordError = document.getElementById('passwordError');
+            const successModal = document.getElementById('successModal');
+            const modalContent = document.getElementById('modal-content');
+            const closeModalBtn = document.getElementById('closeModal');
+
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    
+                    if (passwordInput.value !== confirmPasswordInput.value) {
+                        passwordError.classList.remove('hidden');
+                        confirmPasswordInput.focus();
+                        confirmPasswordInput.classList.add('border-red-500');
+                        return;
+                    } else {
+                        passwordError.classList.add('hidden');
+                        confirmPasswordInput.classList.remove('border-red-500');
+                    }
+
+                    const formData = new FormData(form);
+                    const data = Object.fromEntries(formData.entries());
+                    delete data.confirmPassword;
+
+                    console.log('Data Pendaftaran Lengkap:', data);
+                    
+                    showModal();
+                });
+            }
+
+            // Modal logic
+            function showModal() {
+                if (successModal && modalContent) {
+                    successModal.classList.remove('hidden');
+                    setTimeout(() => {
+                        successModal.classList.add('opacity-100');
+                        modalContent.classList.remove('scale-95', 'opacity-0');
+                        modalContent.classList.add('scale-100', 'opacity-100');
+                    }, 10);
+                }
+            }
+
+            function hideModal() {
+                if (successModal && modalContent) {
+                    modalContent.classList.remove('scale-100', 'opacity-100');
+                    modalContent.classList.add('scale-95', 'opacity-0');
+                    successModal.classList.remove('opacity-100');
+                    setTimeout(() => {
+                        successModal.classList.add('hidden');
+                        alert("Redirecting to dashboard...");
+                    }, 300);
+                }
+            }
+
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', hideModal);
+            }
+            if (successModal) {
+                successModal.addEventListener('click', (event) => {
+                    if (event.target === successModal) {
+                        hideModal();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

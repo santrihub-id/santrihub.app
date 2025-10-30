@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk - Portal Santri Hub</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Memuat Font Awesome untuk Ikon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      /* Menggunakan font Inter sebagai default */
+      body {
+        font-family: "Inter", sans-serif;
+        overflow: hidden; /* Mencegah scrollbar saat animasi awal */
+      }
+
+      /* Animasi Kustom */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Kelas Helper untuk Animasi dengan Delay */
+      .animated-item {
+        opacity: 0; /* Mulai dari tidak terlihat */
+      }
+      .animate-fade-in-up {
+        animation: fadeInUp 0.7s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body class="bg-white">
+    <div class="flex min-h-screen">
+      <!-- Kolom Kiri (Gambar Latar Belakang) - Hanya tampil di layar besar -->
+      <div id="info-column" class="bg-[#00505A] info-panel-bg hidden lg:block lg:w-1/2 text-white p-12 xl:p-16">
+        <div class= "h-full max-w-lg mx-auto">
+          <div class="mb-12 flex flex-col items-start text-left">
+            <img src="img/logo santri hubb.png " class="w-40 rounded-full" alt="">
+            <h1 class="text-2xl xl:text-3xl font-bold leading-tight mt-6">SantriHub Siap Mendampingi Santri Masuk Kampus Favorit</h1>
+            <p class="mt-1 text-md text-[#E0F2F1]">Mari Bergabung dengan SantriHub</p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-graduation-cap text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">01. Konsultasi Kampus & Jurusan Impian</h3>
+                <p class="text-sm text-[#E0F2F1]">Dapatkan rekomendasi kampus dan jurusan sesuai impianmu.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-book-open-reader text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">02. Bimbingan Belajar & Try Out</h3>
+                <p class="text-sm text-[#E0F2F1]">Akses ratusan video kelas dan latihan soal intensif.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-users text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">03. SantriHub Community</h3>
+                <p class="text-sm text-[#E0F2F1]">Terhubung dengan jaringan santri dan alumni se-Indonesia.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-award text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">04. Konsultasi Beasiswa</h3>
+                <p class="text-sm text-[#E0F2F1]">Panduan lengkap mendapatkan beasiswa impianmu.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-flask-vial text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">05. Konsultasi Riset</h3>
+                <p class="text-sm text-[#E0F2F1]">Bimbingan untuk karya ilmiah dan proyek penelitian.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan (Form Login) -->
+      <div class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
+        <div class="w-full max-w-md">
+          <!-- Logo -->
+          <div class="animated-item mb-8 text-center lg:text-left">
+            <img class="w-24 mx-auto lg:mx-0" src="https://placehold.co/150x50/00505a/ffffff?text=SantriHub" alt="Logo Santri Hub" />
+          </div>
+
+          <!-- Judul Form -->
+          <div class="text-center lg:text-left mb-8">
+            <h1 class="animated-item text-3xl sm:text-4xl font-bold text-gray-800">Selamat Datang!</h1>
+            <p class="animated-item text-gray-500 mt-2">Masuk untuk melanjutkan ke Platform Santri Hub.</p>
+          </div>
+
+          <!-- Tombol Autentikasi Google -->
+          <div class="animated-item mb-6">
+            <a
+              href="#"
+              class="w-full flex items-center justify-center gap-3 bg-white text-gray-700 font-semibold py-3 px-4 rounded-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] transition-all duration-300 ease-in-out"
+            >
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                <path
+                  fill="#FFC107"
+                  d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"
+                ></path>
+                <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path>
+                <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.222,0-9.651-3.358-11.289-7.96l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path>
+                <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.574l6.19,5.238C44.434,36.338,48,30.65,48,24C48,22.659,47.862,21.35,47.611,20.083z"></path>
+              </svg>
+              Masuk dengan Google
+            </a>
+          </div>
+
+          <!-- Divider -->
+          <div class="animated-item flex items-center my-6">
+            <hr class="flex-grow border-t border-gray-300" />
+            <span class="mx-4 text-sm font-semibold text-gray-500">ATAU</span>
+            <hr class="flex-grow border-t border-gray-300" />
+          </div>
+
+          <!-- Form Login Manual -->
+          <form id="loginForm" class="space-y-5">
+            <div class="animated-item">
+              <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+              <input type="email" id="email" name="email" placeholder="email@anda.com" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow" />
+            </div>
+
+            <div class="animated-item">
+              <div class="flex justify-between items-center mb-1">
+                <label for="password" class="block text-sm font-semibold text-gray-700">Password</label>
+                <a href="#" class="text-sm text-[#00505a] hover:underline font-medium">Lupa password?</a>
+              </div>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Masukkan password Anda"
+                required
+                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow"
+              />
+            </div>
+
+            <div class="animated-item pt-2">
+              <button
+                type="submit"
+                class="w-full bg-[#00505a] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] transition-all duration-300 ease-in-out transform hover:scale-[1.02]"
+              >
+                Masuk
+              </button>
+            </div>
+          </form>
+
+          <!-- Link untuk Daftar -->
+          <p class="animated-item text-center text-sm text-gray-600 mt-8">Belum punya akun? <a href="register.html" class="font-semibold text-[#00505a] hover:underline">Daftar di sini</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Jalankan animasi saat halaman selesai dimuat
+        const itemsToAnimate = document.querySelectorAll(".animated-item");
+        const imageColumn = document.getElementById("image-column");
+
+        // Animasi kolom gambar
+        if (imageColumn) {
+          imageColumn.style.opacity = "0";
+          setTimeout(() => {
+            imageColumn.style.transition = "opacity 0.7s ease-out";
+            imageColumn.style.opacity = "1";
+          }, 100);
+        }
+
+        // Animasi untuk setiap item form dengan delay
+        itemsToAnimate.forEach((item, index) => {
+          item.style.animationDelay = `${index * 100 + 300}ms`;
+          item.classList.add("animate-fade-in-up");
+        });
+
+        // Setelah animasi, kembalikan overflow ke auto
+        setTimeout(() => {
+          document.body.style.overflow = "auto";
+        }, 1000);
+
+        // Logika untuk form login manual
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+          event.preventDefault();
+          const email = document.getElementById("email").value;
+          console.log("Mencoba login dengan:", email);
+          alert("Fitur login manual belum diimplementasikan.");
+        });
+      });
+    </script>
+  </body>
+</html>
