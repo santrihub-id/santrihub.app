@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pengguna</title>
+    <!-- Memuat Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat ikon dari Font Awesome --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" xintegrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Menggunakan font Inter --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Mengaplikasikan font Inter ke seluruh halaman */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Warna latar belakang abu-abu muda */
+        }
+        /* Style untuk transisi accordion yang mulus */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            overflow: hidden;
+            max-height: 1000px; /* Atur tinggi maksimal yang cukup besar */
+        }
+        .accordion-content.hidden {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto max-w-5xl p-4 sm:p-6 lg:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Kolom Kiri (Profil Utama) --><div class="md:col-span-1">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex flex-col items-center">
+                        <img class="w-32 h-32 rounded-full object-cover border-4 border-gray-200" src="https://placehold.co/128x128/4dc0b5/ffffff?text=AP" alt="Foto Profil">
+                        <h1 class="text-2xl font-bold text-gray-800 mt-4">Andi Permana</h1>
+                        <p class="text-gray-600 font-medium">Full Stack Web Developer</p>
+                        <p class="text-sm text-gray-500 mt-1">Jakarta, Indonesia</p>
+                        
+                        <div class="mt-6 w-full">
+                            <button class="w-full bg-teal-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-teal-600 transition duration-300">Hubungi</button>
+                            <button class="w-full mt-2 bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition duration-300">Lihat Portofolio</button>
+                        </div>
+
+                        <div class="mt-6 w-full text-left">
+                            <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-3">Media Sosial</h3>
+                            <div class="space-y-2">
+                                <a href="#" target="_blank" class="flex items-center text-gray-600 hover:text-teal-600 transition-colors">
+                                    <i class="fab fa-instagram fa-fw w-5 mr-3"></i>
+                                    <span>@andi.permana</span>
+                                </a>
+                                <a href="#" target="_blank" class="flex items-center text-gray-600 hover:text-teal-600 transition-colors">
+                                    <i class="fab fa-tiktok fa-fw w-5 mr-3"></i>
+                                    <span>@andipermana.dev</span>
+                                </a>
+                                <a href="#" target="_blank" class="flex items-center text-gray-600 hover:text-teal-600 transition-colors">
+                                    <i class="fab fa-facebook fa-fw w-5 mr-3"></i>
+                                    <span>Andi Permana</span>
+                                </a>
+                                <a href="#" target="_blank" class="flex items-center text-gray-600 hover:text-teal-600 transition-colors">
+                                    <i class="fab fa-threads fa-fw w-5 mr-3"></i>
+                                    <span>@andi.permana</span>
+                                </a>
+                                <a href="#" target="_blank" class="flex items-center text-gray-600 hover:text-teal-600 transition-colors">
+                                    <i class="fab fa-x-twitter fa-fw w-5 mr-3"></i>
+                                    <span>@andipermana</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan (Detail Profil dengan Accordion) --><div class="md:col-span-2 space-y-3">
+                <!-- Bagian Tentang --><div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="bg-teal-500 p-6">
+                         <h2 class="text-xl font-bold text-white">Tentang Saya</h2>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 leading-relaxed">
+                            Saya adalah seorang Full Stack Web Developer dengan pengalaman lebih dari 5 tahun dalam merancang, mengembangkan, dan memelihara aplikasi web yang responsif dan skalabel. Memiliki keahlian mendalam di bidang teknologi front-end seperti React.js dan Next.js, serta back-end dengan Node.js dan Express. Bersemangat untuk memecahkan masalah kompleks dan selalu antusias mempelajari teknologi baru.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item: Pengalaman Kerja & Magang --><div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left bg-teal-500 hover:bg-teal-600 transition-colors duration-300">
+                        <h2 class="text-xl font-bold text-white">Pengalaman Kerja & Magang</h2>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300 text-white"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-6 hidden">
+                        <div class="flow-root pt-4 border-t">
+                             <ul role="list" class="-mb-8">
+                                <!-- Item Pengalaman 1 --><li>
+                                    <div class="relative pb-8">
+                                        <span class="absolute left-4 top-4 -ml-px h-full w-0.5 bg-gray-200" aria-hidden="true"></span>
+                                        <div class="relative flex items-start space-x-3">
+                                            <div class="h-8 w-8 bg-teal-500 rounded-full ring-8 ring-white flex items-center justify-center">
+                                                <i class="fas fa-briefcase text-white"></i>
+                                            </div>
+                                            <div class="min-w-0 flex-1 py-0">
+                                                <p class="font-semibold text-gray-900">Senior Web Developer</p>
+                                                <p class="font-medium text-gray-600">PT Teknologi Maju</p>
+                                                <p class="text-sm text-gray-500">Jan 2022 - Sekarang · Jakarta</p>
+                                                <p class="mt-2 text-gray-600 text-sm">Bertanggung jawab memimpin tim developer dalam pengembangan platform e-commerce, meningkatkan performa website sebesar 20%, dan mengimplementasikan arsitektur microservices.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!-- Item Pengalaman 2 (Terakhir) --><li>
+                                    <div class="relative">
+                                        <!-- Garis vertikal dihilangkan dari item terakhir untuk tampilan yang bersih -->
+                                        <div class="relative flex items-start space-x-3">
+                                            <div class="h-8 w-8 bg-teal-500 rounded-full ring-8 ring-white flex items-center justify-center">
+                                                <i class="fas fa-briefcase text-white"></i>
+                                            </div>
+                                            <div class="min-w-0 flex-1 py-0">
+                                                <p class="font-semibold text-gray-900">Web Developer</p>
+                                                <p class="font-medium text-gray-600">Startup Digital Kreatif</p>
+                                                <p class="text-sm text-gray-500">Mar 2020 - Des 2021 · Bandung</p>
+                                                <p class="mt-2 text-gray-600 text-sm">Mengembangkan berbagai fitur aplikasi web berbasis SaaS menggunakan MERN stack (MongoDB, Express, React, Node.js).</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion Item: Pendidikan --><div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left bg-teal-500 hover:bg-teal-600 transition-colors duration-300">
+                        <h2 class="text-xl font-bold text-white">Pendidikan</h2>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300 text-white"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-6 hidden">
+                        <div class="pt-4 border-t">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 h-10 w-10 bg-teal-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-graduation-cap text-white text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="font-semibold text-gray-900">Universitas Gadjah Mada</p>
+                                    <p class="text-gray-600">Sarjana Komputer, Teknik Informatika</p>
+                                    <p class="text-sm text-gray-500">2016 - 2020</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion Item: Prestasi --><div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left bg-teal-500 hover:bg-teal-600 transition-colors duration-300">
+                        <h2 class="text-xl font-bold text-white">Prestasi</h2>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300 text-white"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-6 hidden">
+                        <div class="pt-4 border-t space-y-4">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 text-yellow-500 mt-1"><i class="fas fa-trophy fa-fw w-5"></i></div>
+                                <div class="ml-3">
+                                    <p class="font-semibold text-gray-900">Juara 1 Hackathon Nasional 2022</p>
+                                    <p class="text-xs text-gray-500">Oktober 2022</p>
+                                    <p class="text-sm text-gray-600 mt-1">Membangun aplikasi inovatif untuk efisiensi logistik.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 text-yellow-500 mt-1"><i class="fas fa-award fa-fw w-5"></i></div>
+                                <div class="ml-3">
+                                    <p class="font-semibold text-gray-900">Kontributor Teratas Proyek Open Source</p>
+                                    <p class="text-xs text-gray-500">Desember 2021</p>
+                                    <p class="text-sm text-gray-600 mt-1">Memberikan kontribusi signifikan pada library UI populer.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion Item: Pelatihan & Sertifikasi --><div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left bg-teal-500 hover:bg-teal-600 transition-colors duration-300">
+                        <h2 class="text-xl font-bold text-white">Pelatihan & Sertifikasi</h2>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300 text-white"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-6 hidden">
+                        <div class="pt-4 border-t space-y-4">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 text-teal-500 mt-1"><i class="fas fa-certificate fa-fw w-5"></i></div>
+                                <div class="ml-3">
+                                    <p class="font-semibold text-gray-900">AWS Certified Solutions Architect – Associate</p>
+                                    <p class="text-sm text-gray-600">Amazon Web Services (AWS)</p>
+                                    <p class="text-xs text-gray-500">Dikeluarkan: Jun 2023</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 text-teal-500 mt-1"><i class="fas fa-certificate fa-fw w-5"></i></div>
+                                <div class="ml-3">
+                                    <p class="font-semibold text-gray-900">Certified JavaScript Developer</p>
+                                    <p class="text-sm text-gray-600">Coding Institute</p>
+                                    <p class="text-xs text-gray-500">Dikeluarkan: Agu 2022</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion Item: Keahlian --><div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left bg-teal-500 hover:bg-teal-600 transition-colors duration-300">
+                        <h2 class="text-xl font-bold text-white">Keahlian</h2>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300 text-white"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-6 hidden">
+                         <div class="pt-4 border-t flex flex-wrap gap-2">
+                            <span class="bg-teal-100 text-teal-800 text-sm font-medium px-3 py-1 rounded-full">JavaScript</span>
+                            <span class="bg-teal-100 text-teal-800 text-sm font-medium px-3 py-1 rounded-full">React.js</span>
+                            <span class="bg-teal-100 text-teal-800 text-sm font-medium px-3 py-1 rounded-full">Node.js</span>
+                            <span class="bg-teal-100 text-teal-800 text-sm font-medium px-3 py-1 rounded-full">Next.js</span>
+                            <span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">HTML5 & CSS3</span>
+                            <span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">Tailwind CSS</span>
+                            <span class="bg-gray-200 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">MongoDB</span>
+                            <span class="bg-gray-200 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">PostgreSQL</span>
+                            <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">RESTful APIs</span>
+                            <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">GraphQL</span>
+                            <span class="bg-red-100 text-red-800 text-sm font-medium px-3 py-1 rounded-full">Git & GitHub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('i');
+
+                // Toggle class 'hidden' untuk menampilkan/menyembunyikan konten
+                content.classList.toggle('hidden');
+
+                // Putar ikon panah
+                icon.classList.toggle('rotate-180');
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
+

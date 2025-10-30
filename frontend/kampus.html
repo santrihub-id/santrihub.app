@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kampus - Santri Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "santri-hub-dark": "#00505a",
+              "santri-hub-teal": "#14b8a6",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="font-sans">
+    <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+      <nav class="container mx-auto flex items-center justify-between p-4">
+        <a href="index.html" class="flex-shrink-0">
+          <img class="w-16 md:w-20" src="img/universitas/Logo santrihub.png" alt="Logo Santri Hub" />
+        </a>
+
+        <div class="hidden md:flex items-center space-x-8 font-semibold">
+          <a href="index.html" class="hover:text-teal-400 transition-colors">Home</a>
+          <a href="kampus.html" class="text-teal-400">Kampus</a>
+          <a href="jalurmasuk.html" class="hover:text-teal-400 transition-colors">Jalur Masuk</a>
+          <a href="beasiswa.html" class="hover:text-teal-400 transition-colors">Beasiswa</a>
+          <a href="#" class="hover:text-teal-400 transition-colors">Blog</a>
+
+          <div class="relative group">
+            <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer">
+              <span>Layanan</span>
+              <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
+            </div>
+            <div class="absolute left-0 mt-2 w-60 bg-santri-hub-dark text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <a href="layanan.html" class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors"> Grup & Konsultasi Beasiswa </a>
+            </div>
+          </div>
+
+          <a href="#" class="hover:text-teal-400 transition-colors">Kontak Kami</a>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-4">
+          <a href="#" class="bg-white text-teal-600 font-semibold px-5 py-2 rounded-lg flex items-center space-x-2 hover:bg-gray-100 transition-colors">
+            <i class="fa-solid fa-handshake"></i>
+            <span>Donasi</span>
+          </a>
+          <a href="#" class="bg-white text-teal-600 font-semibold px-5 py-2 rounded-full hover:bg-gray-100 transition-colors"> Create Account </a>
+        </div>
+
+        <div class="md:hidden">
+          <button id="menu-btn" class="text-white focus:outline-none">
+            <i class="fa-solid fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="relative w-full h-[60vh] bg-cover bg-center" style="background-image: url('img/universitas/itb.jpg')">
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="relative flex flex-col items-center justify-center h-full text-center text-white px-4">
+        <img src="img/universitas/Logo santrihub.png" alt="Santri Hub" class="w-28 md:w-32 mb-3" />
+        <h1 class="text-3xl md:text-4xl font-bold">Info Kampus</h1>
+      </div>
+    </section>
+
+    <section class="flex justify-center -mt-12 z-10 relative px-4">
+      <div class="bg-white shadow-lg rounded-2xl p-4 md:p-6 flex flex-col md:flex-row items-center gap-4 w-full max-w-4xl">
+        <input id="searchInput" type="text" placeholder="Cari kampus..." class="w-full md:flex-1 border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+
+        <select id="kategoriFilter" class="w-full md:w-auto border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <option value="">Semua Kategori</option>
+          <option value="PTN">PTN</option>
+          <option value="PTK">PTK</option>
+          <option value="PTS">PTS</option>
+          <option value="PTKIN">PTKIN</option>
+        </select>
+
+        <select id="provinsiFilter" class="w-full md:w-auto border rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <option value="">Pilih Provinsi</option>
+          <option value="Aceh">Aceh</option>
+          <option value="Sumatera Utara">Sumatera Utara</option>
+          <option value="Sumatera Barat">Sumatera Barat</option>
+          <option value="Riau">Riau</option>
+          <option value="Jambi">Jambi</option>
+          <option value="Sumatera Selatan">Sumatera Selatan</option>
+          <option value="Bengkulu">Bengkulu</option>
+          <option value="Lampung">Lampung</option>
+          <option value="Kepulauan Bangka Belitung">Kepulauan Bangka Belitung</option>
+          <option value="Kepulauan Riau">Kepulauan Riau</option>
+          <option value="DKI Jakarta">DKI Jakarta</option>
+          <option value="Jawa Barat">Jawa Barat</option>
+          <option value="Jawa Tengah">Jawa Tengah</option>
+          <option value="DI Yogyakarta">DI Yogyakarta</option>
+          <option value="Jawa Timur">Jawa Timur</option>
+          <option value="Banten">Banten</option>
+          <option value="Bali">Bali</option>
+          <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+          <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+          <option value="Kalimantan Barat">Kalimantan Barat</option>
+          <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+          <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+          <option value="Kalimantan Timur">Kalimantan Timur</option>
+          <option value="Kalimantan Utara">Kalimantan Utara</option>
+          <option value="Sulawesi Utara">Sulawesi Utara</option>
+          <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+          <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+          <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
+          <option value="Gorontalo">Gorontalo</option>
+          <option value="Sulawesi Barat">Sulawesi Barat</option>
+          <option value="Maluku">Maluku</option>
+          <option value="Maluku Utara">Maluku Utara</option>
+          <option value="Papua">Papua</option>
+          <option value="Papua Barat">Papua Barat</option>
+          <option value="Papua Selatan">Papua Selatan</option>
+          <option value="Papua Tengah">Papua Tengah</option>
+          <option value="Papua Pegunungan">Papua Pegunungan</option>
+        </select>
+
+        <button id="searchBtn" class="w-full md:w-auto bg-teal-600 text-white px-6 py-2 rounded-xl hover:bg-teal-700 transition-colors">Cari</button>
+      </div>
+    </section>
+
+    <section class="mt-14 text-center px-4">
+      <img src="img/universitas/banner.png" alt="Banner Beasiswa" class="mx-auto max-w-6xl w-full rounded-lg shadow-lg" />
+    </section>
+
+    <section class="py-16 bg-gray-50">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-10">Daftar Kampus</h2>
+
+        <div id="kampusContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 justify-center"></div>
+
+        <div id="paginationControls" class="mt-10 flex flex-col sm:flex-row justify-between items-center gap-4"></div>
+      </div>
+    </section>
+
+    <section>
+      <script>
+        // --- Data Kampus (dengan properti img ditambahkan) ---
+        const kampusData = [
+          // DKI Jakarta
+          { img: "img/universitas/UI1.png", nama: "Universitas Indonesia", singkatan: "UI", kategori: "PTN", provinsi: "DKI Jakarta" },
+          { img: "img/universitas/UNJ1.png", nama: "Universitas Negeri Jakarta", singkatan: "UNJ", kategori: "PTN", provinsi: "DKI Jakarta" },
+          { img: "img/universitas/polimediaa.jpg", nama: "Politeknik Negeri Media Kreatif", singkatan: "Polimedia", kategori: "PTN", provinsi: "DKI Jakarta" },
+          { img: "img/universitas/Politeknik-Negeri-Jakarta.jpg", nama: "Politeknik Negeri Jakarta (PNJ)", singkatan: "PNJ", kategori: "PTN", provinsi: "DKI Jakarta" },
+          { img: "img/universitas/UINJKT.png", nama: "UIN Syarif Hidayatullah Jakarta", singkatan: "UIN JKT", kategori: "PTKIN", provinsi: "DKI Jakarta" },
+          { img: "img/universitas/trisakti.png", nama: "Universitas Trisakti", singkatan: "TRISAKTI", kategori: "PTS", provinsi: "DKI Jakarta" },
+          { img: "img/universitas/untar1.png", nama: "Universitas Tarumanagara (UNTAR)", singkatan: "UNTAR", kategori: "PTS", provinsi: "DKI Jakarta" },
+          { img: "img/universitas/binus1.png", nama: "Universitas Bina Nusantara (BINUS)", singkatan: "BINUS", kategori: "PTS", provinsi: "DKI Jakarta" },
+          { img: "img/universitas/gunadarma.jpg", nama: "Universitas Gunadarma", singkatan: "GUNADARMA", kategori: "PTS", provinsi: "DKI Jakarta" },
+          { img: "img/universitas/uki.png", nama: "Universitas Kristen Indonesia (UKI)", singkatan: "UKI", kategori: "PTS", provinsi: "DKI Jakarta" },
+
+          // Jawa Barat
+          { img: "img/universitas/ITB1.png", nama: "Institut Teknologi Bandung (ITB)", singkatan: "ITB", kategori: "PTN", provinsi: "Jawa Barat" },
+          { img: "img/universitas/unpad.png", nama: "Universitas Padjadjaran (UNPAD)", singkatan: "UNPAD", kategori: "PTN", provinsi: "Jawa Barat" },
+          { img: "img/universitas/UPI.png", nama: "Universitas Pendidikan Indonesia (UPI)", singkatan: "UPI", kategori: "PTN", provinsi: "Jawa Barat" },
+          { img: "img/universitas/UIN-SGD.png", nama: "UIN Sunan Gunung Djati Bandung (UIN SGD)", singkatan: "UIN SGD", kategori: "PTKIN", provinsi: "Jawa Barat" },
+          { img: "img/universitas/polban.png", nama: "Politeknik Negeri Bandung (POLBAN)", singkatan: "POLBAN", kategori: "PTN", provinsi: "Jawa Barat" },
+          { nama: "Politeknik Manufaktur Bandung (POLMAN)", singkatan: "POLMAN", kategori: "PTN", provinsi: "Jawa Barat" },
+          { nama: "Universitas Islam Bandung (UNISBA)", singkatan: "UNISBA", kategori: "PTS", provinsi: "Jawa Barat" },
+          { nama: "Universitas Telkom (Tel-U)", singkatan: "TEL-U", kategori: "PTS", provinsi: "Jawa Barat" },
+          { nama: "Universitas Pasundan (UNPAS)", singkatan: "UNPAS", kategori: "PTS", provinsi: "Jawa Barat" },
+          { nama: "Institut Teknologi & Bisnis Asia ", singkatan: "ITBA", kategori: "PTS", provinsi: "Jawa Barat" },
+
+          // Banten
+          { nama: "Universitas Sultan Ageng Tirtayasa (UNTIRTA)", kategori: "PTN", provinsi: "Banten" },
+          { nama: "Universitas Pamulang (UNPAM)", kategori: "PTS", provinsi: "Banten" },
+          { nama: "Universitas Islam Negeri Sultan Maulana Hasanudin (UIN SMH) Banten", kategori: "PTKIN", provinsi: "Banten" },
+
+          // Jawa Tengah
+          { nama: "Universitas Diponegoro (UNDIP)", kategori: "PTN", provinsi: "Jawa Tengah" },
+          { nama: "Universitas Negeri Semarang (UNNES)", kategori: "PTN", provinsi: "Jawa Tengah" },
+          { nama: "Universitas Jenderal Soedirman (UNSOED)", kategori: "PTN", provinsi: "Jawa Tengah" },
+          { nama: "Universitas Sebelas Maret (UNS)", kategori: "PTN", provinsi: "Jawa Tengah" },
+          { nama: "Politeknik Negeri Semarang (POLINES)", kategori: "PTN", provinsi: "Jawa Tengah" },
+          { nama: "Universitas Islam Negeri Walisongo", kategori: "PTKIN", provinsi: "Jawa Tengah" },
+          { nama: "Universitas Muhammadiyah Surakarta (UMS)", kategori: "PTS", provinsi: "Jawa Tengah" },
+          { nama: "Universitas Kristen Satya Wacana (UKSW)", kategori: "PTS", provinsi: "Jawa Tengah" },
+
+          // DI Yogyakarta
+          { nama: "Universitas Gadjah Mada (UGM)", kategori: "PTN", provinsi: "DI Yogyakarta" },
+          { nama: "Universitas Negeri Yogyakarta (UNY)", kategori: "PTN", provinsi: "DI Yogyakarta" },
+          { nama: "Institut Seni Indonesia (ISI) Yogyakarta", kategori: "PTN", provinsi: "DI Yogyakarta" },
+          { nama: "UIN Sunan Kalijaga Yogyakarta", kategori: "PTKIN", provinsi: "DI Yogyakarta" },
+          { nama: "Politeknik Negeri Yogyakarta (PNY)", kategori: "PTN", provinsi: "DI Yogyakarta" },
+          { nama: "Universitas Muhammadiyah Yogyakarta (UMY)", kategori: "PTS", provinsi: "DI Yogyakarta" },
+          { nama: "Universitas Islam Indonesia (UII)", kategori: "PTS", provinsi: "DI Yogyakarta" },
+
+          // Jawa Timur
+          { nama: "Institut Teknologi Sepuluh Nopember (ITS)", kategori: "PTN", provinsi: "Jawa Timur" },
+          { nama: "Universitas Airlangga (UNAIR)", kategori: "PTN", provinsi: "Jawa Timur" },
+          { nama: "Universitas Brawijaya (UB)", kategori: "PTN", provinsi: "Jawa Timur" },
+          { nama: "Universitas Negeri Malang (UM)", kategori: "PTN", provinsi: "Jawa Timur" },
+          { nama: "Universitas Trunojoyo Madura (UTM)", kategori: "PTN", provinsi: "Jawa Timur" },
+          { nama: "Politeknik Elektronika Negeri Surabaya (PENS)", kategori: "PTN", provinsi: "Jawa Timur" },
+          { nama: "Politeknik Negeri Malang (POLINEMA)", kategori: "PTN", provinsi: "Jawa Timur" },
+          { nama: "UIN Sunan Ampel Surabaya", kategori: "PTKIN", provinsi: "Jawa Timur" },
+          { nama: "Universitas Muhammadiyah Malang (UMM)", kategori: "PTS", provinsi: "Jawa Timur" },
+          { nama: "Universitas Kristen Petra (UKP)", kategori: "PTS", provinsi: "Jawa Timur" },
+          { nama: "Universitas Ciputra Surabaya", kategori: "PTS", provinsi: "Jawa Timur" },
+
+          // Bali
+          { nama: "Universitas Udayana (UNUD)", kategori: "PTN", provinsi: "Bali" },
+          { nama: "Universitas Pendidikan Ganesha (UNDIKSHA)", kategori: "PTN", provinsi: "Bali" },
+          { nama: "Universitas Mahasaraswati Denpasar", kategori: "PTS", provinsi: "Bali" },
+          { nama: "Universitas Warmadewa", kategori: "PTS", provinsi: "Bali" },
+          { nama: "Politeknik Negeri Bali", kategori: "PTN", provinsi: "Bali" },
+
+          // Nusa Tenggara Barat
+          { nama: "Universitas Mataram (UNRAM)", kategori: "PTN", provinsi: "Nusa Tenggara Barat" },
+          { nama: "Politeknik Negeri Bima", kategori: "PTN", provinsi: "Nusa Tenggara Barat" },
+
+          // Nusa Tenggara Timur
+          { nama: "Universitas Nusa Cendana (UNDANA)", kategori: "PTN", provinsi: "Nusa Tenggara Timur" },
+          { nama: "Politeknik Negeri Kupang", kategori: "PTN", provinsi: "Nusa Tenggara Timur" },
+
+          // Sumatera Utara
+          { nama: "Universitas Sumatera Utara (USU)", kategori: "PTN", provinsi: "Sumatera Utara" },
+          { nama: "Universitas Negeri Medan (UNIMED)", kategori: "PTN", provinsi: "Sumatera Utara" },
+          { nama: "Politeknik Negeri Medan", kategori: "PTN", provinsi: "Sumatera Utara" },
+          { nama: "Universitas Muhammadiyah Sumatera Utara (UMSU)", kategori: "PTS", provinsi: "Sumatera Utara" },
+          { nama: "UIN Sumatera Utara", kategori: "PTKIN", provinsi: "Sumatera Utara" },
+
+          // Sumatera Barat
+          { nama: "Universitas Andalas (UNAND)", kategori: "PTN", provinsi: "Sumatera Barat" },
+          { nama: "Universitas Negeri Padang (UNP)", kategori: "PTN", provinsi: "Sumatera Barat" },
+          { nama: "Politeknik Negeri Padang", kategori: "PTN", provinsi: "Sumatera Barat" },
+
+          // Riau
+          { nama: "Universitas Riau (UNRI)", kategori: "PTN", provinsi: "Riau" },
+          { nama: "Universitas Islam Riau (UIR)", kategori: "PTS", provinsi: "Riau" },
+
+          // Kepulauan Riau
+          { nama: "Universitas Maritim Raja Ali Haji (UMRAH)", kategori: "PTN", provinsi: "Kepulauan Riau" },
+
+          // Jambi
+          { nama: "Universitas Jambi (UNJA)", kategori: "PTN", provinsi: "Jambi" },
+          { nama: "UIN Sultan Thaha Saifuddin", kategori: "PTKIN", provinsi: "Jambi" },
+
+          // Sumatera Selatan
+          { nama: "Universitas Sriwijaya (UNSRI)", kategori: "PTN", provinsi: "Sumatera Selatan" },
+          { nama: "Politeknik Negeri Sriwijaya", kategori: "PTN", provinsi: "Sumatera Selatan" },
+
+          // Lampung
+          { nama: "Universitas Lampung (UNILA)", kategori: "PTN", provinsi: "Lampung" },
+
+          // Bangka Belitung
+          { nama: "Politeknik Negeri Sriwijaya (cabang) / Polibatam (contoh)", kategori: "PTN", provinsi: "Kep. Bangka Belitung" },
+
+          // Bengkulu
+          { nama: "Universitas Bengkulu (UNIB)", kategori: "PTN", provinsi: "Bengkulu" },
+
+          // Kalimantan Barat
+          { nama: "Universitas Tanjungpura (UNTAN)", kategori: "PTN", provinsi: "Kalimantan Barat" },
+          { nama: "Politeknik Negeri Pontianak", kategori: "PTN", provinsi: "Kalimantan Barat" },
+
+          // Kalimantan Tengah
+          { nama: "Universitas Palangka Raya (UPR)", kategori: "PTN", provinsi: "Kalimantan Tengah" },
+
+          // Kalimantan Selatan
+          { nama: "Universitas Lambung Mangkurat (ULM)", kategori: "PTN", provinsi: "Kalimantan Selatan" },
+          { nama: "Politeknik Negeri Banjarmasin", kategori: "PTN", provinsi: "Kalimantan Selatan" },
+
+          // Kalimantan Timur
+          { nama: "Universitas Mulawarman (UNMUL)", kategori: "PTN", provinsi: "Kalimantan Timur" },
+          { nama: "Politeknik Negeri Samarinda", kategori: "PTN", provinsi: "Kalimantan Timur" },
+          { nama: "Universitas Muhammadiyah Kalimantan Timur (UMKT)", kategori: "PTS", provinsi: "Kalimantan Timur" },
+
+          // Kalimantan Utara
+          { nama: "Universitas Borneo Tarakan (UBT)", kategori: "PTN", provinsi: "Kalimantan Utara" },
+
+          // Sulawesi Selatan
+          { nama: "Universitas Hasanuddin (UNHAS)", kategori: "PTN", provinsi: "Sulawesi Selatan" },
+          { nama: "Universitas Negeri Makassar (UNM)", kategori: "PTN", provinsi: "Sulawesi Selatan" },
+          { nama: "UIN Alauddin Makassar", kategori: "PTKIN", provinsi: "Sulawesi Selatan" },
+          { nama: "Universitas Muhammadiyah Makassar", kategori: "PTS", provinsi: "Sulawesi Selatan" },
+
+          // Sulawesi Utara
+          { nama: "Universitas Sam Ratulangi (UNSRAT)", kategori: "PTN", provinsi: "Sulawesi Utara" },
+
+          // Sulawesi Tengah
+          { nama: "Universitas Tadulako (UNTAD)", kategori: "PTN", provinsi: "Sulawesi Tengah" },
+
+          // Sulawesi Tenggara
+          { nama: "Universitas Halu Oleo (UHO)", kategori: "PTN", provinsi: "Sulawesi Tenggara" },
+
+          // Sulawesi Barat
+          { nama: "Universitas Sulawesi Barat (UNSULBAR)", kategori: "PTN", provinsi: "Sulawesi Barat" },
+
+          // Gorontalo
+          { nama: "Universitas Negeri Gorontalo (UNG)", kategori: "PTN", provinsi: "Gorontalo" },
+
+          // Maluku
+          { nama: "Universitas Pattimura (UNPATTI)", kategori: "PTN", provinsi: "Maluku" },
+          { nama: "Politeknik Negeri Ambon", kategori: "PTN", provinsi: "Maluku" },
+
+          // Maluku Utara
+          { nama: "Universitas Khairun (UNKHAIR)", kategori: "PTN", provinsi: "Maluku Utara" },
+
+          // Papua
+          { nama: "Universitas Cenderawasih (UNCEN)", kategori: "PTN", provinsi: "Papua" },
+          { nama: "Universitas Papua (UNIPA)", kategori: "PTN", provinsi: "Papua Barat" },
+          { nama: "Universitas Musamus (UNMUS)", kategori: "PTN", provinsi: "Papua Selatan" },
+          { nama: "Politeknik Negeri Fakfak", kategori: "PTN", provinsi: "Papua Barat" },
+
+          // tambahan PTS populer dari berbagai provinsi (representatif)
+          { nama: "Universitas Bina Nusantara (BINUS)", kategori: "PTS", provinsi: "DKI Jakarta" },
+          { nama: "Universitas Tarumanagara (UNTAR)", kategori: "PTS", provinsi: "DKI Jakarta" },
+          { nama: "Universitas Kristen Maranatha", kategori: "PTS", provinsi: "Jawa Barat" },
+          { nama: "Universitas Katolik Parahyangan (UNPAR)", kategori: "PTS", provinsi: "Jawa Barat" },
+          { nama: "Universitas Widyatama", kategori: "PTS", provinsi: "Jawa Barat" },
+          { nama: "Universitas Islam Indonesia (UII)", kategori: "PTS", provinsi: "DI Yogyakarta" },
+          { nama: "Universitas Ahmad Dahlan (UAD)", kategori: "PTS", provinsi: "DI Yogyakarta" },
+          { nama: "Universitas Kristen Petra (UKP)", kategori: "PTS", provinsi: "Jawa Timur" },
+          { nama: "Universitas Islam Malang (UNISMA)", kategori: "PTS", provinsi: "Jawa Timur" },
+          { nama: "Universitas Muhammadiyah Yogyakarta (UMY)", kategori: "PTS", provinsi: "DI Yogyakarta" },
+
+          // tambahan PTKIN/PTK populer
+          { nama: "IAIN/IAIN variant (contoh IAIN Metro)", kategori: "PTKIN", provinsi: "Lampung" },
+          { nama: "STAIN/IAIN (contoh)", kategori: "PTKIN", provinsi: "Berbagai Provinsi" },
+        ];
+
+        // --- DOM Elements ---
+        const kampusContainer = document.getElementById("kampusContainer");
+        const searchInput = document.getElementById("searchInput");
+        const kategoriFilter = document.getElementById("kategoriFilter");
+        const provinsiFilter = document.getElementById("provinsiFilter");
+        const searchBtn = document.getElementById("searchBtn");
+        const menuBtn = document.getElementById("menu-btn");
+        // const mobileMenu = document.getElementById('mobile-menu'); // Pastikan Anda memiliki elemen ini jika dibutuhkan
+        const paginationControls = document.getElementById("paginationControls");
+
+        // --- Variabel untuk State Pagination ---
+        let currentPage = 1;
+        let itemsPerPage = 15; // Anda bisa ubah nilai default ini
+        let filteredData = [...kampusData];
+
+        // --- Fungsi Render Kampus (MODIFIKASI) ---
+        // Fungsi ini sekarang akan menerapkan warna dinamis berdasarkan kategori kampus
+        function renderKampus(data) {
+          kampusContainer.innerHTML = "";
+          if (data.length === 0) {
+            kampusContainer.innerHTML = `<p class='text-center text-gray-500 col-span-full text-xl py-8'>Tidak ada kampus ditemukan.</p>`;
+            return;
+          }
+
+          // 1. Definisikan palet warna untuk setiap kategori
+          // Anda bisa menyesuaikan warna ini sesuai keinginan.
+          // Formatnya: 'NAMA_KATEGORI': { singkat: 'kelas-warna-singkatan', name: 'kelas-warna-nama', tag: 'kelas-bg-tag', button: 'kelas-bg-tombol' }
+          const kategoriColors = {
+            PTN: {
+              singkat: "text-green-700",
+              name: "text-green-700",
+              tag: "bg-green-100 text-green-700",
+              button: "bg-green-600 hover:bg-green-700",
+            },
+            PTK: {
+              singkat: "text-blue-700",
+              name: "text-blue-700",
+              tag: "bg-blue-100 text-blue-700",
+              button: "bg-blue-600 hover:bg-blue-700",
+            },
+            PTS: {
+              singkat: "text-red-700",
+              name: "text-red-700",
+              tag: "bg-red-100 text-red-700",
+              button: "bg-red-600 hover:bg-red700",
+            },
+            PTKIN: {
+              singkat: "text-yellow-700",
+              name: "text-yellow-400",
+              tag: "bg-yellow-100 text-yellow-700",
+              button: "bg-yellow-600 hover:bg-yellow-700",
+            },
+            // Warna default jika kategori tidak ditemukan di atas
+            default: {
+              singkat: "text-teal-700",
+              name: "text-teal-700",
+              tag: "bg-teal-100 text-teal-700",
+              button: "bg-teal-600 hover:bg-teal-700",
+            },
+          };
+
+          const placeholderImg = "https://via.placeholder.com/150?text=Logo";
+
+          data.forEach((kampus) => {
+            // 2. Tentukan warna yang akan digunakan berdasarkan kategori kampus
+            // Jika kategori tidak ada di kategoriColors, gunakan warna 'default'
+            const colors = kategoriColors[kampus.kategori] || kategoriColors.default;
+
+            // 3. Bangun HTML dengan menyisipkan kelas warna yang sudah ditentukan
+            kampusContainer.innerHTML += `
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 group flex flex-col">
+                        <div class="h-40 flex justify-center items-center p-2 bg-gray-50">
+                            <img src="${kampus.img || placeholderImg}" alt="${kampus.nama}" class="max-w-[90%] max-h-[180px] object-contain group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h4 class="text-sm font-semibold ${colors.name} text-gray-800 flex-grow" style="min-height: 40px;">${kampus.nama}</h4>
+                            <p class="text-xs text-gray-500 mt-1">${kampus.provinsi}</p>
+                            <div class="mt-3 flex justify-between items-center">
+                                <span class="${colors.tag} text-xs font-medium px-3 py-1 rounded-full">${kampus.kategori}</span>
+                                <span class="bg-gray-100 text-gray-800 text-xs font-medium ${colors.singkat} px-3 py-1 rounded-full">${kampus.singkatan || ""}</span>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button class="w-full ${colors.button} text-white text-sm py-2 rounded-lg transition-colors">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>`;
+          });
+        }
+
+        // --- Fungsi Setup Pagination (BARU) ---
+        // Fungsi ini membuat tombol-tombol dan info halaman
+        function setupPagination(totalItems) {
+          paginationControls.innerHTML = "";
+          const totalPages = Math.ceil(totalItems / itemsPerPage);
+          if (totalPages <= 1) return; // Jangan tampilkan kontrol jika hanya 1 halaman
+
+          // Info Halaman
+          const startItem = (currentPage - 1) * itemsPerPage + 1;
+          const endItem = Math.min(startItem + itemsPerPage - 1, totalItems);
+          const pageInfo = document.createElement("div");
+          pageInfo.className = "text-sm text-gray-600";
+          pageInfo.innerHTML = `Halaman <strong>${currentPage}</strong> dari <strong>${totalPages}</strong> | Menampilkan <strong>${startItem}-${endItem}</strong> dari <strong>${totalItems}</strong> hasil`;
+
+          // Wadah Tombol
+          const buttonsContainer = document.createElement("div");
+          buttonsContainer.className = "flex items-center gap-2";
+
+          // Tombol "Sebelumnya"
+          const prevButton = document.createElement("button");
+          prevButton.innerHTML = `<i class="fa-solid fa-angle-left"></i>`;
+          prevButton.className = "px-3 py-1 border rounded-md hover:bg-teal-500 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed";
+          prevButton.disabled = currentPage === 1;
+          prevButton.onclick = () => {
+            if (currentPage > 1) {
+              currentPage--;
+              displayPage();
+            }
+          };
+
+          // Tombol "Selanjutnya"
+          const nextButton = document.createElement("button");
+          nextButton.innerHTML = `<i class="fa-solid fa-angle-right"></i>`;
+          nextButton.className = "px-3 py-1 border rounded-md hover:bg-teal-500 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed";
+          nextButton.disabled = currentPage === totalPages;
+          nextButton.onclick = () => {
+            if (currentPage < totalPages) {
+              currentPage++;
+              displayPage();
+            }
+          };
+
+          buttonsContainer.appendChild(prevButton);
+          // Logic untuk menampilkan nomor halaman bisa ditambahkan di sini jika perlu
+          buttonsContainer.appendChild(nextButton);
+
+          // Dropdown Tampilan per Halaman
+          const itemsPerPageSelect = document.createElement("div");
+          itemsPerPageSelect.className = "flex items-center gap-2 text-sm";
+          itemsPerPageSelect.innerHTML = `
+                    <span>Tampilkan</span>
+                    <select id="itemsPerPage" class="border rounded-md px-2 py-1">
+                        <option value="15" ${itemsPerPage === 15 ? "selected" : ""}>15</option>
+                        <option value="25" ${itemsPerPage === 25 ? "selected" : ""}>25</option>
+                        <option value="50" ${itemsPerPage === 50 ? "selected" : ""}>50</option>
+                    </select>
+                `;
+
+          paginationControls.appendChild(pageInfo);
+          const rightControls = document.createElement("div");
+          rightControls.className = "flex items-center gap-4";
+          rightControls.appendChild(itemsPerPageSelect);
+          rightControls.appendChild(buttonsContainer);
+          paginationControls.appendChild(rightControls);
+
+          document.getElementById("itemsPerPage").onchange = (e) => {
+            itemsPerPage = parseInt(e.target.value);
+            currentPage = 1; // Kembali ke halaman pertama saat jumlah item diubah
+            displayPage();
+          };
+        }
+
+        // --- Fungsi Display Page (BARU) ---
+        // Fungsi utama untuk menampilkan data sesuai halaman
+        function displayPage() {
+          const startIndex = (currentPage - 1) * itemsPerPage;
+          const endIndex = startIndex + itemsPerPage;
+          const paginatedItems = filteredData.slice(startIndex, endIndex);
+
+          renderKampus(paginatedItems);
+          setupPagination(filteredData.length);
+        }
+
+        // --- Fungsi Filter (MODIFIKASI) ---
+        // Sekarang fungsi ini hanya mengupdate data terfilter dan memanggil displayPage
+        function filterKampus() {
+          const keyword = searchInput.value.toLowerCase();
+          const kategori = kategoriFilter.value;
+          const provinsi = provinsiFilter.value;
+
+          filteredData = kampusData.filter((k) => k.nama.toLowerCase().includes(keyword) && (kategori === "" || k.kategori === kategori) && (provinsi === "" || k.provinsi === provinsi));
+
+          currentPage = 1; // Selalu kembali ke halaman pertama setelah filter
+          displayPage();
+        }
+
+        // --- Event Listeners ---
+        searchBtn.addEventListener("click", filterKampus);
+        searchInput.addEventListener("input", filterKampus);
+        kategoriFilter.addEventListener("change", filterKampus);
+        provinsiFilter.addEventListener("change", filterKampus);
+
+        // Event listener untuk tombol menu mobile (jika ada)
+        if (menuBtn) {
+          menuBtn.addEventListener("click", () => {
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileMenu) mobileMenu.classList.toggle("hidden");
+          });
+        }
+
+        // --- Render Awal ---
+        displayPage();
+      </script>
+    </section>
+
+    <footer class="bg-[#00505a] text-white mt-4">
+      <div class="container mx-auto px-4 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div>
+            <h3 class="text-2xl font-bold">Santri Hub</h3>
+            <p class="mt-4 text-gray-400">Platform edukasi terpadu untuk membantu santri Indonesia meraih masa depan gemilang.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold">Informasi Penting</h4>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="text-gray-400 hover:text-white">Info Kampus</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white">Info Beasiswa</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white">Blog</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white">Tentang Kami</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold">Bantuan</h4>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white">Hubungi Kami</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white">Kebijakan Privasi</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold">Subscribe</h4>
+            <p class="mt-4 text-gray-400">Dapatkan info terbaru langsung di email Anda.</p>
+            <div class="mt-4 flex">
+              <input type="email" placeholder="Email Anda" class="w-full bg-gray-700 text-white px-4 py-2 rounded-l-md focus:outline-none" />
+              <button class="bg-custom-teal text-white px-4 py-2 rounded-r-md hover:bg-opacity-90">Kirim</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+          <p class="text-gray-400">&copy; 2025 Santri Hub. All rights reserved.</p>
+          <div class="flex space-x-4 mt-4 md:mt-0">
+            <a href="#" class="text-gray-400 hover:text-white">FB</a>
+            <a href="#" class="text-gray-400 hover:text-white">IG</a>
+            <a href="#" class="text-gray-400 hover:text-white">TW</a>
+            <a href="#" class="text-gray-400 hover:text-white">YT</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

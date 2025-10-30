@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Kampus dan Beasiswa - Santri Hub Style</title>
+    
+    <!-- Memuat Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Memuat Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Menggunakan font Inter sebagai font utama */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Efek gradasi untuk lingkaran dekoratif */
+        .decorative-dot-tl {
+             width: 200px;
+             height: 200px;
+             position: absolute;
+             top: -100px;
+             left: -100px;
+             background-color: #d4a017; /* Warna emas/kuning tua */
+             border-radius: 50%;
+             filter: blur(20px);
+             opacity: 0.5;
+        }
+        .decorative-dot-tr {
+             width: 50px;
+             height: 50px;
+             position: absolute;
+             top: 40px;
+             right: 15%;
+             background-color: #00bfff; /* Warna biru cerah */
+             border-radius: 50%;
+             filter: blur(5px);
+             opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="relative w-full max-w-6xl mx-auto overflow-hidden">
+        <section class="bg-[#084c5f] text-white p-8 sm:p-12 md:p-16 rounded-3xl shadow-2xl relative">
+            
+            <!-- Elemen Dekoratif -->
+            <div class="decorative-dot-tl"></div>
+            <div class="decorative-dot-tr"></div>
+            
+            <div class="relative z-10">
+                <!-- Bagian Header -->
+                <header class="flex items-start sm:items-center gap-6 mb-12">
+                    <div class="bg-white p-2 rounded-2xl shadow-lg flex-shrink-0">
+                         <div class="w-12 h-12 bg-[#084c5f] rounded-lg flex items-center justify-center font-extrabold text-3xl">
+                            d
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-cyan-200 font-semibold text-lg">Terintegrasi & Terlengkap</p>
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">Informasi Kampus dan Beasiswa</h1>
+                    </div>
+                </header>
+
+                <!-- Bagian Kartu Informasi -->
+                <main class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <!-- Kartu Kampus -->
+                    <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-lg relative transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="absolute top-0 right-0 bg-pink-600 text-white text-xs font-bold px-4 py-1.5 rounded-tr-2xl rounded-bl-2xl">EXCLUSIVE</div>
+                        <div class="mb-4">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-600"><path d="M4 22h16"/><path d="M6 18v-5"/><path d="M18 18v-5"/><path d="M10 18v-5"/><path d="M14 18v-5"/><path d="M2 11h20"/><path d="m4 11-1-6 2-2 7 4 7-4 2 2-1 6"/><path d="M12 2v3"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Kampus</h3>
+                        <p class="text-gray-500">"Kampus Favorit, Pilar Masa Depan Gemilang!"</p>
+                    </div>
+
+                    <!-- Kartu Jalur Masuk -->
+                    <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-lg relative transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="absolute top-0 right-0 bg-pink-600 text-white text-xs font-bold px-4 py-1.5 rounded-tr-2xl rounded-bl-2xl">EXCLUSIVE</div>
+                         <div class="mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-600"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Jalur Masuk</h3>
+                        <p class="text-gray-500">"Jalur Masuk Pilihan, Langkah Awal Menuju Kesuksesan!"</p>
+                    </div>
+
+                    <!-- Kartu Beasiswa -->
+                    <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-lg relative transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="absolute top-0 right-0 bg-pink-600 text-white text-xs font-bold px-4 py-1.5 rounded-tr-2xl rounded-bl-2xl">EXCLUSIVE</div>
+                        <div class="mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-600"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3.33 1.67 6.67 1.67 10 0v-5"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Beasiswa</h3>
+                        <p class="text-gray-500">"Beasiswa Tepat, Wujudkan Masa Depan Hebat!"</p>
+                    </div>
+                </main>
+
+                <!-- Garis Pemisah -->
+                <hr class="border-t-2 border-cyan-600 opacity-50 mb-12">
+                
+                <!-- Bagian Statistik dengan Animasi -->
+                <footer id="stats-section" class="grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
+                    <!-- Stat Member -->
+                    <div class="flex flex-col items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-300"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        <p class="text-3xl md:text-4xl font-bold counter" data-target="2700">0</p>
+                        <p class="text-cyan-200 uppercase tracking-wider text-sm">Member</p>
+                    </div>
+                    <!-- Stat Kampus -->
+                    <div class="flex flex-col items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-300"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <p class="text-3xl md:text-4xl font-bold counter" data-target="208">0</p>
+                        <p class="text-cyan-200 uppercase tracking-wider text-sm">Kampus</p>
+                    </div>
+                    <!-- Stat Jalur Masuk -->
+                    <div class="flex flex-col items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-300"><path d="M17 8h-7a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-7"/><path d="M6 8.5V7a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1.5"/><path d="M16 5h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>
+                        <p class="text-3xl md:text-4xl font-bold counter" data-target="90">0</p>
+                        <p class="text-cyan-200 uppercase tracking-wider text-sm">Jalur Masuk</p>
+                    </div>
+                    <!-- Stat Beasiswa -->
+                    <div class="flex flex-col items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-300"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <p class="text-3xl md:text-4xl font-bold counter" data-target="128">0</p>
+                        <p class="text-cyan-200 uppercase tracking-wider text-sm">Beasiswa</p>
+                    </div>
+                </footer>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.counter');
+            const statsSection = document.getElementById('stats-section');
+            let hasAnimated = false;
+
+            const animateCounters = () => {
+                if (hasAnimated) return;
+                hasAnimated = true;
+
+                counters.forEach(counter => {
+                    // Reset text content untuk memulai dari awal
+                    counter.innerText = '0';
+                    
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000; // Durasi animasi dalam milidetik
+                    const increment = target / (duration / 16); // Hitung penambahan per frame (sekitar 60fps)
+
+                    let current = 0;
+
+                    const updateCounter = () => {
+                        current += increment;
+                        
+                        if (current < target) {
+                            // Format angka 2.7K
+                            if (target === 2700) {
+                                counter.innerText = (current / 1000).toFixed(1) + ' K';
+                            } else {
+                                counter.innerText = Math.ceil(current);
+                            }
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            // Set nilai akhir yang tepat
+                            if (target === 2700) {
+                                counter.innerText = (target / 1000).toFixed(1) + ' K';
+                            } else {
+                                counter.innerText = target;
+                            }
+                        }
+                    };
+
+                    requestAnimationFrame(updateCounter);
+                });
+            };
+
+            // Menggunakan Intersection Observer untuk memicu animasi saat elemen terlihat
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // Jika section masuk ke viewport, jalankan animasi
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        // Hentikan pengamatan setelah animasi berjalan sekali
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.5 // Memicu saat 50% elemen terlihat
+            });
+            
+            // Mulai mengamati section statistik
+            observer.observe(statsSection);
+        });
+    </script>
+</body>
+</html>

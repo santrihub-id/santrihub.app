@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santri Hub - Ekosistem Edukasi Terintegrasi</title>
+    
+    <!-- Menggunakan Tailwind CSS v3 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Animasi Kustom Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            keyframes: {
+              slideInFromLeft: {
+                "0%": { transform: "translateX(-100%)", opacity: "0" },
+                "100%": { transform: "translateX(0)", opacity: "1" },
+              },
+              slideInFromRight: {
+                "0%": { transform: "translateX(100%)", opacity: "0" },
+                "100%": { transform: "translateX(0)", opacity: "1" },
+              },
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+            animation: {
+              "slide-in-right": "slideInFromRight 1s ease-out forwards",
+              "slide-in-left": "slideInFromLeft 1s ease-out forwards",
+              "float-normal": "float 3s ease-in-out infinite",
+              "float-slow": "float 4s ease-in-out infinite",
+              "fade-in-up": "fadeInUp 0.8s ease-out forwards",
+            },
+          },
+        },
+      };
+    </script>
+    
+    <style>
+        /* Menambahkan font Inter ke body */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Kelas utilitas untuk menyembunyikan elemen sebelum animasi */
+        .will-animate {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- SECTION 1: HERO UTAMA (DIPERBARUI) -->
+    <section id="hero-section" class="relative bg-white overflow-hidden">
+        <div class="absolute top-0 right-0 left-0 h-2 bg-teal-400"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                
+                <!-- Kolom Kiri: Teks -->
+                <div class="text-center lg:text-left">
+                    <p class="will-animate text-teal-500 font-semibold tracking-wide" data-animation="animate-fade-in-up">Ekosistem Edukasi Terintegrasi</p>
+                    <h1 class="will-animate text-4xl sm:text-6xl font-extrabold text-gray-900 mt-4 leading-tight" data-animation="animate-fade-in-up" style="animation-delay: 200ms;">
+                        Mari Bergabung bersama <span class="text-teal-500">Santri Hub</span>
+                    </h1>
+                    <p class="will-animate mt-6 text-lg text-gray-600 max-w-xl mx-auto lg:mx-0" data-animation="animate-fade-in-up" style="animation-delay: 400ms;">
+                        Platform Informasi Kampus, Jalur Masuk, dan Beasiswa Terlengkap di Indonesia, serta Menyediakan Bimbingan Masuk Kampus & Beasiswa Impian kamu.
+                    </p>
+                    <div class="will-animate mt-8" data-animation="animate-fade-in-up" style="animation-delay: 600ms;">
+                        <a href="#" class="inline-flex items-center gap-2 text-teal-600 font-bold hover:text-teal-800 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                            </svg>
+                            Let's Chat
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Ilustrasi -->
+                <div class="will-animate relative" data-animation="animate-slide-in-right">
+                    <img src="https://placehold.co/600x700/E0F2F1/115E59?text=Ilustrasi+Wisudawan" alt="Ilustrasi wisudawan Santri Hub" class="mx-auto animate-float-slow w-full max-w-md lg:max-w-none">
+                    <!-- Elemen Dekoratif -->
+                    <div class="absolute top-0 -left-4 w-20 h-20 bg-amber-200 rounded-full opacity-50 -z-10 animate-float-normal"></div>
+                    <div class="absolute top-8 left-16 w-24 h-24 bg-cyan-200 rounded-full opacity-50 -z-10 animate-float-slow"></div>
+                     <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-yellow-100 rounded-full -z-10 animate-float-normal"></div>
+                </div>
+                
+            </div>
+        </div>
+         <!-- Elemen Dekoratif Tambahan -->
+         <div class="absolute top-1/4 -left-12 w-32 h-32 -z-10 opacity-20">
+            <div class="grid grid-cols-6 gap-2">
+                <span class="w-3 h-3 bg-pink-400 rounded-full"></span><span class="w-3 h-3 bg-teal-400 rounded-full"></span><span class="w-3 h-3 bg-pink-400 rounded-full"></span><span class="w-3 h-3 bg-teal-400 rounded-full"></span><span class="w-3 h-3 bg-pink-400 rounded-full"></span><span class="w-3 h-3 bg-teal-400 rounded-full"></span>
+                <span class="w-3 h-3 bg-teal-400 rounded-full"></span><span class="w-3 h-3 bg-pink-400 rounded-full"></span><span class="w-3 h-3 bg-teal-400 rounded-full"></span><span class="w-3 h-3 bg-pink-400 rounded-full"></span><span class="w-3 h-3 bg-teal-400 rounded-full"></span><span class="w-3 h-3 bg-pink-400 rounded-full"></span>
+                <span class="w-3 h-3 bg-pink-400 rounded-full"></span><span class="w-3 h-3 bg-teal-400 rounded-full"></span><span class="w-3 h-3 bg-pink-400 rounded-full"></span><span class="w-3 h-3 bg-teal-400 rounded-full"></span><span class="w-3 h-3 bg-pink-400 rounded-full"></span><span class="w-3 h-3 bg-teal-400 rounded-full"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT -->
+    <section id="about-section" class="py-20 sm:py-24 overflow-hidden bg-slate-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <!-- Kolom Kiri: Ilustrasi -->
+                <div class="will-animate relative" data-animation="animate-slide-in-left">
+                    <img src="https://placehold.co/600x700/F0F9F9/115E59?text=Ilustrasi+Santri+%26+Santriwati" alt="Ilustrasi Santri dan Santriwati" class="rounded-3xl shadow-2xl mx-auto">
+                    <!-- Elemen Dekoratif -->
+                    <div class="absolute -top-8 -left-8 w-24 h-24 bg-amber-200 rounded-full opacity-50 -z-10 animate-float-normal"></div>
+                    <div class="absolute -top-4 left-12 w-20 h-20 bg-cyan-200 rounded-full opacity-50 -z-10 animate-float-slow"></div>
+                    <div class="absolute bottom-4 -right-4 w-32 h-32 -z-10">
+                        <div class="grid grid-cols-6 gap-2">
+                            <span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span>
+                            <span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span>
+                            <span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span><span class="w-3 h-3 bg-purple-200 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Teks -->
+                <div class="text-center lg:text-left">
+                    <p class="will-animate text-teal-500 font-semibold tracking-wide" data-animation="animate-fade-in-up">About Us</p>
+                    <h2 class="will-animate text-3xl sm:text-5xl font-extrabold text-gray-900 mt-2 leading-tight" data-animation="animate-fade-in-up" style="animation-delay: 200ms;">SantriHub Siap Mendampingi Santri Masuk Kampus Favorit</h2>
+                    <p class="will-animate mt-6 text-lg text-indigo-900 font-semibold" data-animation="animate-fade-in-up" style="animation-delay: 400ms;"><a href="#" class="hover:underline">Mari Bergabung dengan SantriHub →</a></p>
+                    
+                    <ul class="mt-8 space-y-4 text-left">
+                        <li class="will-animate flex items-start" data-animation="animate-fade-in-up" style="animation-delay: 600ms;">
+                            <span class="font-bold text-teal-600 mr-4">01.</span>
+                            <span class="text-gray-700">Konsultasi Kampus & Jurusan Impian</span>
+                        </li>
+                        <li class="will-animate flex items-start" data-animation="animate-fade-in-up" style="animation-delay: 700ms;">
+                            <span class="font-bold text-teal-600 mr-4">02.</span>
+                            <span class="text-gray-700">Bimbingan Belajar & Try Out</span>
+                        </li>
+                        <li class="will-animate flex items-start" data-animation="animate-fade-in-up" style="animation-delay: 800ms;">
+                            <span class="font-bold text-teal-600 mr-4">03.</span>
+                            <span class="text-gray-700">SantriHub Community</span>
+                        </li>
+                        <li class="will-animate flex items-start" data-animation="animate-fade-in-up" style="animation-delay: 900ms;">
+                            <span class="font-bold text-teal-600 mr-4">04.</span>
+                            <span class="text-gray-700">Konsultasi Beasiswa</span>
+                        </li>
+                         <li class="will-animate flex items-start" data-animation="animate-fade-in-up" style="animation-delay: 1000ms;">
+                            <span class="font-bold text-teal-600 mr-4">05.</span>
+                            <span class="text-gray-700">Konsultasi Riset</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Observer untuk memicu animasi saat elemen masuk viewport ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const elementsToAnimate = entry.target.querySelectorAll('.will-animate');
+                        elementsToAnimate.forEach(el => {
+                            // Menerapkan kelas animasi dari data-attribut
+                            const animationClass = el.dataset.animation;
+                            if (animationClass) {
+                                el.classList.add(animationClass);
+                            }
+                            // Juga terapkan kelas 'animate-fade-in-up' jika tidak ada animasi spesifik
+                            else {
+                                el.classList.add('animate-fade-in-up');
+                            }
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15 // Memicu animasi saat 15% elemen terlihat
+            });
+
+            // Amati semua section yang relevan
+            const sectionsToAnimate = document.querySelectorAll('#hero-section, #about-section');
+            sectionsToAnimate.forEach(section => {
+                if (section) {
+                    observer.observe(section);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
