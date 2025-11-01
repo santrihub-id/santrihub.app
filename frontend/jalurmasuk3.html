@@ -5,16 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jalur Masuk - Santri Hub</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script>
       // Original Tailwind config
       tailwind.config = {
@@ -43,205 +37,98 @@
         <div class="flex justify-between items-center py-4">
           <div class="flex items-center space-x-2">
             <!-- Placeholder for logo -->
-            <img
-              class="w-20"
-              src="img/logo santri hub.png"
-              alt="Santri Hub"
-              onerror="this.onerror=null;this.src='https://placehold.co/120x40/00505a/white?text=SantriHub';"
-            />
+            <img class="w-20" src="img/logo santri hub.png" alt="Santri Hub" onerror="this.onerror=null;this.src='https://placehold.co/120x40/00505a/white?text=SantriHub';" />
           </div>
 
           <nav id="navbar" class="hidden md:flex space-x-8">
             <a href="#" class="hover:text-teal-400 font-bold">Home</a>
             <a href="#" class="hover:text-teal-400 font-bold">Kampus</a>
-            <a href="jalurmasuk.html" class="text-teal-400 font-bold"
-              >Jalur Masuk</a
-            >
+            <a href="jalurmasuk.html" class="text-teal-400 font-bold">Jalur Masuk</a>
             <a href="#" class="hover:text-teal-400 font-bold">Beasiswa</a>
             <a href="#" class="hover:text-teal-400 font-bold">Blog</a>
             <div class="relative group">
-              <div
-                class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold"
-              >
+              <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold">
                 <span>Layanan</span>
                 <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
               </div>
-              <div
-                class="absolute left-0 mt-2 w-60 bg-santri-hub-dark text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"
-              >
-                <a
-                  href="#"
-                  class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors"
-                >
-                  Grup & Konsultasi Beasiswa
-                </a>
+              <div class="absolute left-0 mt-2 w-60 bg-santri-hub-dark text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                <a href="#" class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors"> Grup & Konsultasi Beasiswa </a>
               </div>
             </div>
             <a href="#" class="hover:text-custom-teal font-bold">Kontak Kami</a>
           </nav>
 
           <div class="hidden md:flex items-center space-x-4">
-            <button
-              class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50"
-            >
+            <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
               <i class="fa-solid fa-handshake text-teal-500"></i>
               <span>Donasi</span>
             </button>
-            <button
-              class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-3xl hover:bg-teal-50"
-            >
-              Create Account
-            </button>
+            <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
           </div>
 
           <div class="md:hidden">
             <button id="menu-btn" class="text-white focus:outline-none">
-              <svg
-                class="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 6h16M4 12h16m-7 6h7"
-                ></path>
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
               </svg>
             </button>
           </div>
         </div>
 
-        <div
-          id="mobile-menu"
-          class="hidden md:hidden flex flex-col space-y-3 pb-4"
-        >
-          <a href="#" class="text-white hover:text-teal-200 font-semibold"
-            >Home</a
-          >
-          <a href="#" class="text-white hover:text-teal-200 font-semibold"
-            >Kampus</a
-          >
-          <a href="#" class="text-white hover:text-teal-200 font-semibold"
-            >Jalur Masuk</a
-          >
-          <a href="#" class="text-white hover:text-teal-200 font-semibold"
-            >Beasiswa</a
-          >
-          <a href="#" class="text-white hover:text-teal-200 font-semibold"
-            >Blog</a
-          >
-          <a href="#" class="text-white hover:text-teal-200 font-semibold"
-            >Layanan</a
-          >
-          <a href="#" class="text-white hover:text-teal-200 font-semibold"
-            >Kontak Kami</a
-          >
-          <button
-            class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50"
-          >
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 pb-4">
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Home</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kampus</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Blog</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
             <i class="fa-solid fa-handshake text-teal-500"></i>
             <span>Donasi</span>
           </button>
-          <button
-            class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50"
-          >
-            Create Account
-          </button>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
         </div>
       </div>
     </header>
 
-    <section
-      class="relative w-full h-[60vh] bg-cover bg-center"
-      style="background-image: url('img/hai.jpg')"
-    >
+    <section class="relative w-full h-[60vh] bg-cover bg-center" style="background-image: url('img/hai.jpg')">
       <div class="absolute inset-0 bg-black/50"></div>
-      <div
-        class="relative flex flex-col items-center justify-center h-full text-center text-white px-4"
-      >
+      <div class="relative flex flex-col items-center justify-center h-full text-center text-white px-4">
         <!-- Placeholder for logo -->
-        <img
-          src="img/logo santri hub.png"
-          alt="Santri Hub"
-          class="w-28 md:w-32 mb-3"
-          onerror="this.onerror=null;this.src='https://placehold.co/128x128/ffffff/00505a?text=SantriHub';"
-        />
-        <h1 class="text-3xl md:text-4xl font-bold pb-8">Info Jalur Masuk</h1>
+        <img src="img/logo santri hub.png" alt="Santri Hub" class="w-28 md:w-32 mb-3" onerror="this.onerror=null;this.src='https://placehold.co/128x128/ffffff/00505a?text=SantriHub';" />
+        <h1 class="text-2xl md:text-3xl font-bold pb-8">Info Jalur Masuk</h1>
       </div>
     </section>
 
     <section class="relative z-10 -mt-20 px-4">
       <div class="container mx-auto max-w-6xl">
-        <div
-          class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 mb-10"
-        >
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 mb-10">
           <div class="grid grid-cols-1 gap-6">
             <div>
-              <label
-                for="search"
-                class="block text-sm font-semibold text-gray-700 mb-1"
-                >Cari Kampus atau Jalur Masuk</label
-              >
-              <input
-                type="text"
-                id="search"
-                placeholder="Contoh: ITB, Seleksi Mandiri, SNBT"
-                class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"
-              />
+              <label for="search" class="block text-sm font-semibold text-gray-700 mb-1">Cari Kampus atau Jalur Masuk</label>
+              <input type="text" id="search" placeholder="Contoh: ITB, Seleksi Mandiri, SNBT" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150" />
             </div>
 
-            <div
-              class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-end"
-            >
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-end">
               <div>
-                <label
-                  for="kampus-filter"
-                  class="block text-sm font-semibold text-gray-700 mb-1"
-                  >Kampus</label
-                >
-                <select
-                  id="kampus-filter"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"
-                ></select>
+                <label for="kampus-filter" class="block text-sm font-semibold text-gray-700 mb-1">Kampus</label>
+                <select id="kampus-filter" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"></select>
               </div>
 
               <div>
-                <label
-                  for="kategori-jalur"
-                  class="block text-sm font-semibold text-gray-700 mb-1"
-                  >Kategori Jalur</label
-                >
-                <select
-                  id="kategori-jalur"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"
-                ></select>
+                <label for="kategori-jalur" class="block text-sm font-semibold text-gray-700 mb-1">Kategori Jalur</label>
+                <select id="kategori-jalur" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"></select>
               </div>
 
               <div>
-                <label
-                  for="provinsi"
-                  class="block text-sm font-semibold text-gray-700 mb-1"
-                  >Provinsi</label
-                >
-                <select
-                  id="provinsi"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"
-                ></select>
+                <label for="provinsi" class="block text-sm font-semibold text-gray-700 mb-1">Provinsi</label>
+                <select id="provinsi" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"></select>
               </div>
 
               <div>
-                <label
-                  for="status-pendaftaran"
-                  class="block text-sm font-semibold text-gray-700 mb-1"
-                  >Status Pendaftaran</label
-                >
-                <select
-                  id="status-pendaftaran"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"
-                >
+                <label for="status-pendaftaran" class="block text-sm font-semibold text-gray-700 mb-1">Status Pendaftaran</label>
+                <select id="status-pendaftaran" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150">
                   <option value="">Semua</option>
                   <option value="Buka">Buka</option>
                   <option value="Segera">Segera</option>
@@ -250,15 +137,8 @@
               </div>
 
               <div>
-                <label
-                  for="bulan-pendaftaran"
-                  class="block text-sm font-semibold text-gray-700 mb-1"
-                  >Bulan Pendaftaran</label
-                >
-                <select
-                  id="bulan-pendaftaran"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"
-                >
+                <label for="bulan-pendaftaran" class="block text-sm font-semibold text-gray-700 mb-1">Bulan Pendaftaran</label>
+                <select id="bulan-pendaftaran" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150">
                   <option value="">Semua</option>
                   <option value="0">Januari</option>
                   <option value="1">Februari</option>
@@ -276,10 +156,7 @@
               </div>
 
               <div>
-                <button
-                  id="reset-button"
-                  class="w-full px-4 py-3 bg-red-800 text-white font-semibold rounded-lg shadow-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition duration-150"
-                >
+                <button id="reset-button" class="w-full px-4 py-3 bg-red-800 text-white font-semibold rounded-lg shadow-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition duration-150">
                   Reset
                 </button>
               </div>
@@ -290,38 +167,17 @@
     </section>
 
     <main class="container max-w-6xl mx-auto pb-12">
-      <div
-        onclick="window.location.href='jalurmasukdetail.html';"
-        id="jalur-list"
-        class=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6"
-      ></div>
-      <p
-        id="no-results"
-        class="text-center text-gray-500 text-xl mt-12 hidden"
-      >
-        Jalur masuk tidak ditemukan. Coba ubah kata kunci atau filter Anda.
-      </p>
+      <div onclick="window.location.href='jalurmasukdetail.html';" id="jalur-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6"></div>
+      <p id="no-results" class="text-center text-gray-500 text-xl mt-12 hidden">Jalur masuk tidak ditemukan. Coba ubah kata kunci atau filter Anda.</p>
       <!-- PAGINATION WRAPPER -->
-      <div
-        class="flex flex-col md:flex-row justify-between items-center gap-6 mt-12"
-      >
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 mt-12">
         <!-- PAGINATION CONTROLS CONTAINER -->
-        <div
-          id="pagination-controls"
-          class="flex justify-center items-center flex-wrap gap-2"
-        ></div>
+        <div id="pagination-controls" class="flex justify-center items-center flex-wrap gap-2"></div>
 
         <!-- ITEMS PER PAGE DROPDOWN -->
         <div class="flex items-center space-x-2">
-          <label
-            for="items-per-page"
-            class="text-sm font-medium text-gray-700"
-            >Tampilkan:</label
-          >
-          <select
-            id="items-per-page"
-            class="w-auto px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150"
-          >
+          <label for="items-per-page" class="text-sm font-medium text-gray-700">Tampilkan:</label>
+          <select id="items-per-page" class="w-auto px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-teal-500 transition duration-150">
             <option value="20" selected>20</option>
             <option value="50">50</option>
             <option value="75">75</option>
@@ -355,31 +211,22 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <h3 class="text-2xl font-bold">Santri Hub</h3>
-            <p class="mt-4 text-gray-400">
-              Platform edukasi terpadu untuk membantu santri Indonesia meraih
-              masa depan gemilang.
-            </p>
+            <p class="mt-4 text-gray-400">Platform edukasi terpadu untuk membantu santri Indonesia meraih masa depan gemilang.</p>
           </div>
           <div>
             <h4 class="text-lg font-semibold">Informasi Penting</h4>
             <ul class="mt-4 space-y-2">
               <li>
-                <a href="#" class="text-gray-400 hover:text-white"
-                  >Info Kampus</a
-                >
+                <a href="#" class="text-gray-400 hover:text-white">Info Kampus</a>
               </li>
               <li>
-                <a href="#" class="text-gray-400 hover:text-white"
-                  >Info Beasiswa</a
-                >
+                <a href="#" class="text-gray-400 hover:text-white">Info Beasiswa</a>
               </li>
               <li>
                 <a href="#" class="text-gray-400 hover:text-white">Blog</a>
               </li>
               <li>
-                <a href="#" class="text-gray-400 hover:text-white"
-                  >Tentang Kami</a
-                >
+                <a href="#" class="text-gray-400 hover:text-white">Tentang Kami</a>
               </li>
             </ul>
           </div>
@@ -390,55 +237,29 @@
                 <a href="#" class="text-gray-400 hover:text-white">FAQ</a>
               </li>
               <li>
-                <a href="#" class="text-gray-400 hover:text-white"
-                  >Hubungi Kami</a
-                >
+                <a href="#" class="text-gray-400 hover:text-white">Hubungi Kami</a>
               </li>
               <li>
-                <a href="#" class="text-gray-400 hover:text-white"
-                  >Kebijakan Privasi</a
-                >
+                <a href="#" class="text-gray-400 hover:text-white">Kebijakan Privasi</a>
               </li>
             </ul>
           </div>
           <div>
             <h4 class="text-lg font-semibold">Subscribe</h4>
-            <p class="mt-4 text-gray-400">
-              Dapatkan info terbaru langsung di email Anda.
-            </p>
+            <p class="mt-4 text-gray-400">Dapatkan info terbaru langsung di email Anda.</p>
             <div class="mt-4 flex">
-              <input
-                type="email"
-                placeholder="Email Anda"
-                class="w-full bg-gray-700 text-white px-4 py-2 rounded-l-md focus:outline-none"
-              />
-              <button
-                class="bg-santri-hub-teal text-white px-4 py-2 rounded-r-md hover:bg-opacity-90"
-              >
-                Kirim
-              </button>
+              <input type="email" placeholder="Email Anda" class="w-full bg-gray-700 text-white px-4 py-2 rounded-l-md focus:outline-none" />
+              <button class="bg-santri-hub-teal text-white px-4 py-2 rounded-r-md hover:bg-opacity-90">Kirim</button>
             </div>
           </div>
         </div>
-        <div
-          class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left"
-        >
-          <p class="text-gray-400">
-            &copy; 2025 Santri Hub. All rights reserved.
-          </p>
+        <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+          <p class="text-gray-400">&copy; 2025 Santri Hub. All rights reserved.</p>
           <div class="flex space-x-4 mt-4 md:mt-0">
-            <a href="#" class="text-gray-400 hover:text-white"
-              ><i class="fab fa-facebook-f"></i
-            ></a>
-            <a href="#" class="text-gray-400 hover:text-white"
-              ><i class="fab fa-instagram"></i
-            ></a>
-            <a href="#" class="text-gray-400 hover:text-white"
-              ><i class="fab fa-twitter"></i
-            ></a>
-            <a href="#" class="text-gray-400 hover:text-white"
-              ><i class="fab fa-youtube"></i
-            ></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
           </div>
         </div>
       </div>
@@ -575,7 +396,7 @@
         // --- ADDING 20 MORE DUMMY ENTRIES FOR PAGINATION ---
         {
           nama: "Jalur Kemitraan UPN Jatim",
-          logo: "https://placehold.co/150x80/e2e8f0/94a3b8?text=UPN",
+          logo: "img/universitas/logo upn.png",
           tanggalMulai: "2025-05-01",
           tanggalSelesai: "2025-06-30",
           jalurMasuk: "Jalur Mandiri",
@@ -615,7 +436,7 @@
         },
         {
           nama: "Jalur Ujian Tulis Mandiri Undip",
-          logo: "https://placehold.co/150x80/e2e8f0/94a3b8?text=UNDIP",
+          logo: "img/universitas/logo undip.png",
           tanggalMulai: "2025-05-15",
           tanggalSelesai: "2025-06-20",
           jalurMasuk: "Jalur Ujian",
@@ -625,7 +446,7 @@
         },
         {
           nama: "Jalur Prestasi Akademik UNS",
-          logo: "https://placehold.co/150x80/e2e8f0/94a3b8?text=UNS",
+          logo: "img/universitas/logo uns.png",
           tanggalMulai: "2025-02-01",
           tanggalSelesai: "2025-03-15",
           jalurMasuk: "Jalur Prestasi",
@@ -635,7 +456,7 @@
         },
         {
           nama: "Jalur Non-Tes Rapor Unsoed",
-          logo: "https://placehold.co/150x80/e2e8f0/94a3b8?text=UNSOED",
+          logo: "img/universitas/logo unsoed.png",
           tanggalMulai: "2025-03-01",
           tanggalSelesai: "2025-04-30",
           jalurMasuk: "Nilai UTBK",
@@ -675,7 +496,7 @@
         },
         {
           nama: "Jalur Prestasi Olahraga Unpad",
-          logo: "https://placehold.co/150x80/e2e8f0/94a3b8?text=UNPAD",
+          logo: "img/universitas/logo unpad.png",
           tanggalMulai: "2025-04-15",
           tanggalSelesai: "2025-05-15",
           jalurMasuk: "Jalur Prestasi",
@@ -745,7 +566,7 @@
         },
         {
           nama: "Seleksi Mandiri UNJ",
-          logo: "https://placehold.co/150x80/e2e8f0/94a3b8?text=UNJ",
+          logo: "img/universitas/logo unj.png",
           tanggalMulai: "2025-05-20",
           tanggalSelesai: "2025-06-30",
           jalurMasuk: "Jalur Ujian",
@@ -755,7 +576,7 @@
         },
         {
           nama: "Jalur Prestasi UNJ",
-          logo: "https://placehold.co/150x80/e2e8f0/94a3b8?text=UNJ",
+          logo: "img/universitas/logo unj.png",
           tanggalMulai: "2025-03-10",
           tanggalSelesai: "2025-04-20",
           jalurMasuk: "Jalur Prestasi",
@@ -804,10 +625,8 @@
       const kampusSelect = document.getElementById("kampus-filter");
       const kategoriSelect = document.getElementById("kategori-jalur");
       const provinsiSelect = document.getElementById("provinsi");
-      const statusPendaftaranSelect =
-        document.getElementById("status-pendaftaran");
-      const bulanPendaftaranSelect =
-        document.getElementById("bulan-pendaftaran");
+      const statusPendaftaranSelect = document.getElementById("status-pendaftaran");
+      const bulanPendaftaranSelect = document.getElementById("bulan-pendaftaran");
       const jalurListContainer = document.getElementById("jalur-list");
       const noResultsMessage = document.getElementById("no-results");
       const resetButton = document.getElementById("reset-button");
@@ -815,15 +634,9 @@
       const paginationContainer = document.getElementById("pagination-controls");
       const itemsPerPageSelect = document.getElementById("items-per-page");
 
-      const kampusList = [
-        ...new Set(jalurMasukOriginalData.map((item) => item.namaKampus)),
-      ];
-      const kategoriList = [
-        ...new Set(jalurMasukOriginalData.map((item) => item.jalurMasuk)),
-      ];
-      const provinsiList = [
-        ...new Set(jalurMasukOriginalData.map((item) => item.provinsi)),
-      ];
+      const kampusList = [...new Set(jalurMasukOriginalData.map((item) => item.namaKampus))];
+      const kategoriList = [...new Set(jalurMasukOriginalData.map((item) => item.jalurMasuk))];
+      const provinsiList = [...new Set(jalurMasukOriginalData.map((item) => item.provinsi))];
 
       function populateDropdown(selectElement, list) {
         selectElement.innerHTML = '<option value="">Semua</option>';
@@ -857,54 +670,29 @@
             statusBadge = `<div class="absolute top-0 left-0 bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-br-xl z-10">TUTUP</div>`;
           }
 
-          // ============================================================
-          // PERUBAHAN DI SINI:
-          // 1. <div ... h-48 ...>: Style background-image DIKEMBALIKAN. Padding p-6 dipertahankan.
-          // 2. <img ...>: Tetap tanpa padding, karena padding sudah di parent.
-          // 3. <h3 ...>: Tetap tanpa line-clamp.
-          // 4. <p ...>: Tetap tanpa line-clamp.
-          // ============================================================
           const card = `
                 <div class="relative bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200 group hover:-translate-y-1.5 transition-all duration-300 hover:shadow-xl flex flex-col">
                     ${statusBadge}
                     <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm text-gray-800 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm z-10">${jalur.singkatan}</div>
-                    
-                    <!-- 
-                      ============================================================
-                      CHANGE 1: Style background-image dikembalikan.
-                                Padding p-6 dipertahankan untuk memberi jarak pada ${jalur.logo}
-                      ============================================================
-                    -->
+                  <div class="px-1.5 pt-1.5">   
                     <div class="relative h-48 bg-gray-100 flex items-center justify-center overflow-hidden p-6"
                          style="background-image: url('img/Universitas/Logo UMNU Kebumen.png'); /* Using watercolor background */
                                 background-size: cover; background-position: center;"> 
-                        <!-- 
-                          ============================================================
-                          CHANGE 2: Image padding (p-6) removed, now handled by parent
-                          ============================================================
-                        -->
-                        <img class="max-h-full max-w-full object-contain"
+                                
+                        <img class="max-h-full max-w-full object-contain "
                              src="${jalur.logo}" 
                              alt="Logo ${jalur.namaKampus}" 
-                             onerror="this.onerror=null;this.src='https://placehold.co/150x80/e2e8f0/94a3b8?text=Logo';">
+                             onerror="this.onerror=null;this.src='';">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent"></div>
                     </div>
+                    </div>
                     
-                    <!-- DIV ABSOLUTE YANG LAMA DIHAPUS -->
                     
-                    <!-- 
-                      ============================================================
-                      CHANGE 3: Area Konten Tengah (Tag & Tanggal) dirombak
-                      - Dihapus pt-8, diganti px-4 pb-4.
-                      - Ditambah flex-grow untuk mendorong footer ke bawah.
-                      - Tag hijau dipindah kesini dengan margin negatif -mt-4.
-                      - Style tanggal disederhanakan sesuai gambar.
-                      ============================================================
-                    -->
+                    
                     <div class="px-4 pb-4 flex flex-col items-center flex-grow"> 
                     
                         <div class="flex justify-center w-full -mt-4 z-10"> <!-- -mt-4 (16px) untuk overlap 50% -->
-                            <span class="inline-block bg-santri-hub-teal text-white text-[12px] font-semibold px-2 py-1 rounded-bl-md rounded-tr-md shadow-md">${jalur.jalurMasuk}</span>
+                            <span class="inline-block bg-santri-hub-teal text-white text-[10px] font-semibold px-2 py-1 rounded-bl-md rounded-tr-md shadow-md" >${jalur.jalurMasuk}</span>
                         </div>
                         
                         <!-- Date Area (Style disederhanakan, mt-3 untuk jarak) -->
@@ -913,9 +701,7 @@
                             <!-- Tanggal Mulai (Simple) -->
                             <div class="flex items-center justify-center gap-1.5 text-gray-700 font-medium text-[11px] whitespace-nowrap" title="Tanggal Mulai">
                                 <i class="fa-solid fa-calendar-check text-green-600"></i> <!-- Icon ganti -->
-                                <span>${new Date(
-                                  jalur.tanggalMulai
-                                ).toLocaleDateString("id-ID", {
+                                <span>${new Date(jalur.tanggalMulai).toLocaleDateString("id-ID", {
                                   day: "numeric",
                                   month: "short",
                                   year: "numeric",
@@ -925,9 +711,7 @@
                             <!-- Tanggal Selesai (Simple) -->
                             <div class="flex items-center justify-center gap-1.5 text-gray-700 font-medium text-[11px] whitespace-nowrap" title="Tanggal Selesai">
                                 <i class="fa-solid fa-calendar-xmark text-red-600"></i>
-                                <span>${new Date(
-                                  jalur.tanggalSelesai
-                                ).toLocaleDateString("id-ID", {
+                                <span>${new Date(jalur.tanggalSelesai).toLocaleDateString("id-ID", {
                                   day: "numeric",
                                   month: "short",
                                   year: "numeric",
@@ -936,14 +720,13 @@
                         </div>
                     </div>
                     
-                    <!-- 
-                      ============================================================
-                      CHANGE 4: Footer ditambah mt-auto agar selalu di bawah
-                      ============================================================
-                    -->
-                    <div class="bg-santri-hub-light-teal text-white px-3 py-2 flex flex-col text-center justify-center rounded-b-2xl min-h-[50px] mt-auto">
-                        <h3 class="font-bold text-sm leading-tight" title="${jalur.nama}">${jalur.nama}</h3>
-                    </div>
+                   
+                 <div class="bg-santri-hub-light-teal text-white px-3 py-2 flex flex-col text-center rounded-b-2xl min-h-[60px] mt-auto flex-grow justify-center">
+                    <h3 class="font-bold text-sm leading-tight " title="${jalur.nama}">
+                      ${jalur.nama}
+                    </h3>
+                  </div>
+
                 </div>
               `;
           jalurListContainer.innerHTML += card;
@@ -1001,18 +784,11 @@
 
         // Store the full filtered list in the global variable
         currentFilteredData = processedData.filter((item) => {
-          const nameMatch =
-            item.nama.toLowerCase().includes(searchValue) ||
-            item.namaKampus.toLowerCase().includes(searchValue) ||
-            item.singkatan.toLowerCase().includes(searchValue);
-          const kampusMatch =
-            kampusValue === "" || item.namaKampus === kampusValue;
-          const kategoriMatch =
-            kategoriValue === "" || item.jalurMasuk === kategoriValue;
-          const provinsiMatch =
-            provinsiValue === "" || item.provinsi === provinsiValue;
-          const statusPendaftaranMatch =
-            statusPendaftaranValue === "" || item.status === statusPendaftaranValue;
+          const nameMatch = item.nama.toLowerCase().includes(searchValue) || item.namaKampus.toLowerCase().includes(searchValue) || item.singkatan.toLowerCase().includes(searchValue);
+          const kampusMatch = kampusValue === "" || item.namaKampus === kampusValue;
+          const kategoriMatch = kategoriValue === "" || item.jalurMasuk === kategoriValue;
+          const provinsiMatch = provinsiValue === "" || item.provinsi === provinsiValue;
+          const statusPendaftaranMatch = statusPendaftaranValue === "" || item.status === statusPendaftaranValue;
 
           // --- LOGIKA FILTER BULAN BARU (Mendukung Rentang) ---
           let bulanPendaftaranMatch = true; // Default true
@@ -1026,18 +802,12 @@
             monthEnd.setHours(23, 59, 59, 999); // Set ke akhir hari
 
             // Cek tumpang tindih: (ItemStart <= MonthEnd) && (ItemEnd >= MonthStart)
-            bulanPendaftaranMatch =
-              item.startDateObj <= monthEnd && item.endDateObj >= monthStart;
+            bulanPendaftaranMatch = item.startDateObj <= monthEnd && item.endDateObj >= monthStart;
           }
           // --- AKHIR LOGIKA BARU ---
 
           return (
-            nameMatch &&
-            kampusMatch &&
-            kategoriMatch &&
-            provinsiMatch &&
-            statusPendaftaranMatch &&
-            bulanPendaftaranMatch // <-- Menggunakan logika baru
+            nameMatch && kampusMatch && kategoriMatch && provinsiMatch && statusPendaftaranMatch && bulanPendaftaranMatch // <-- Menggunakan logika baru
           );
         });
 
@@ -1081,23 +851,17 @@
         if (totalPages <= 1) return; // No controls needed for one page
 
         const styles = {
-          button:
-            "px-4 py-2 rounded-lg transition duration-150 font-semibold text-sm",
+          button: "px-4 py-2 rounded-lg transition duration-150 font-semibold text-sm",
           active: "bg-santri-hub-teal text-white shadow-md",
-          inactive:
-            "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100",
-          disabled:
-            "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200",
-          ellipsis:
-            "px-2 py-2 text-gray-500 font-semibold text-sm flex items-center justify-center",
+          inactive: "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100",
+          disabled: "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200",
+          ellipsis: "px-2 py-2 text-gray-500 font-semibold text-sm flex items-center justify-center",
         };
 
         // --- Prev Button ---
         const prevButton = document.createElement("button");
         prevButton.innerHTML = `<i class="fa-solid fa-angle-left"></i>`;
-        prevButton.className = `${styles.button} ${
-          currentPage === 1 ? styles.disabled : styles.inactive
-        }`;
+        prevButton.className = `${styles.button} ${currentPage === 1 ? styles.disabled : styles.inactive}`;
         if (currentPage === 1) {
           prevButton.disabled = true;
         }
@@ -1162,9 +926,7 @@
         // --- Next Button ---
         const nextButton = document.createElement("button");
         nextButton.innerHTML = `<i class="fa-solid fa-angle-right"></i>`;
-        nextButton.className = `${styles.button} ${
-          currentPage === totalPages ? styles.disabled : styles.inactive
-        }`;
+        nextButton.className = `${styles.button} ${currentPage === totalPages ? styles.disabled : styles.inactive}`;
         if (currentPage === totalPages) {
           nextButton.disabled = true;
         }
@@ -1180,18 +942,14 @@
       // --- NEW: HELPER TO CREATE A SINGLE PAGE BUTTON ---
       function createPageButton(pageNumber) {
         const styles = {
-          button:
-            "px-4 py-2 rounded-lg transition duration-150 font-semibold text-sm",
+          button: "px-4 py-2 rounded-lg transition duration-150 font-semibold text-sm",
           active: "bg-santri-hub-teal text-white shadow-md",
-          inactive:
-            "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100",
+          inactive: "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100",
         };
 
         const button = document.createElement("button");
         button.textContent = pageNumber;
-        button.className = `${styles.button} ${
-          pageNumber === currentPage ? styles.active : styles.inactive
-        }`;
+        button.className = `${styles.button} ${pageNumber === currentPage ? styles.active : styles.inactive}`;
 
         button.onclick = () => {
           currentPage = pageNumber;
@@ -1210,14 +968,7 @@
         processAndRenderData(); // This will re-filter and reset to page 1
       }
 
-      const allFilters = [
-        searchInput,
-        kampusSelect,
-        kategoriSelect,
-        provinsiSelect,
-        statusPendaftaranSelect,
-        bulanPendaftaranSelect,
-      ];
+      const allFilters = [searchInput, kampusSelect, kategoriSelect, provinsiSelect, statusPendaftaranSelect, bulanPendaftaranSelect];
       allFilters.forEach((el) => {
         el.addEventListener("input", processAndRenderData);
         el.addEventListener("change", processAndRenderData);
@@ -1241,5 +992,3 @@
     </script>
   </body>
 </html>
-
-
