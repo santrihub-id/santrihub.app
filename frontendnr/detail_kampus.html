@@ -599,11 +599,11 @@
       // 'card-fade-in' ditambahkan untuk animasi
       const html = `
         <div class="card-fade-in bg-white rounded-lg shadow-md overflow-hidden font-sans transition-transform duration-300 hover:-translate-y-2 flex flex-col h-full" style="animation-delay: ${index * 100}ms; opacity: 0;">
-          <div class="relative h-48 p-2"> 
+          <div class="relative h-48"> 
             <img src="${item.img}" alt="Logo ${item.nama}" class="h-full w-full "> 
             
             <span class="absolute top-0 left-0 ${statusColor} text-[11px] font-bold px-3 py-1.5 rounded-br-xl z-10">${item.dynamicStatus}</span>
-            <span class="absolute top-0 right-0 ${kategoriColor} text-white text-[11px] font-bold px-3 py-1.5 rounded-bl-xl z-10">${item.kategori}</span>
+            <span class=nx"absolute top-0 right-0 ${kategoriColor} text-white text-[11px] font-bold px-3 py-1.5 rounded-bl-xl z-10">${item.kategori}</span>
             <span class="absolute bottom-1.5 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">${item.jenjang}</span>
             <div class="absolute bottom-1.5 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>${item.views}</span></div>
           </div>
