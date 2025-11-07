@@ -55,20 +55,23 @@
 <body class="font-sans">
   
 <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
-    <div class="container mx-auto px-4 lg:px-8 ">
-      <div class="flex justify-between items-center py-4">
-        <div class="flex items-center space-x-2">
-          <img class="w-20" src="img/Logo santrihub.png" alt="Santri Hub" />
-        </div>
+      <!-- ... existing header code ... -->
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+          <div class="flex items-center space-x-2">
+            <!-- Placeholder for logo -->
+            <img class="w-20" src="img/Logo santrihub.png" alt="Santri Hub" />
+          </div>
 
-        <nav id="navbar" class="hidden md:flex space-x-8">
-            <a href="home.html" class="hover:text-teal-500 font-bold">Home</a>
+          <nav id="navbar" class="hidden md:flex space-x-6">
+            <a href="home.html" class="hover:text-teal-400 font-bold">Home</a>
             <a href="kampus.html" class="text-teal-400 font-bold">Kampus</a>
-            <a href="jalurmasuk.html" class="hover:text-teal-500 font-bold">Jalur Masuk</a>
-            <a href="beasiswa.html" class="hover:text-teal-500 font-bold">Beasiswa</a>
-            <a href="blog.html" class="hover:text-teal-500 font-bold">Blog</a>
+            <a href="jalurmasuk.html" class="hover:text-teal-400 font-bold">Jalur Masuk</a>
+            <a href="beasiswa.html" class="hover:text-teal-400 font-bold">Beasiswa</a>
+            <a href="event.html" class="hover:text-teal-400 font-bold">Event</a>
+            <a href="blog.html" class="hover:text-teal-400 font-bold">Blog</a>
             <div class="relative group">
-              <div class="flex items-center hover:text-teal-500 transition-colors cursor-pointer font-bold">
+              <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold">
                 <span>Layanan</span>
                 <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
               </div>
@@ -77,41 +80,42 @@
               </div>
             </div>
             <a href="#" class="hover:text-custom-teal font-bold">Kontak Kami</a>
-        </nav>
+          </nav>
 
-        <div class="hidden md:flex items-center space-x-4">
-          <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+          <div class="hidden md:flex items-center space-x-4">
+            <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+              <i class="fa-solid fa-handshake text-teal-500"></i>
+              <span>Donasi</span>
+            </button>
+            <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+          </div>
+
+          <!-- Hamburger Menu Icon (Font Awesome) -->
+          <div class="md:hidden">
+            <button id="menu-btn" class="text-white focus:outline-none">
+              <i class="fa-solid fa-bars w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 pb-4">
+          <a href="home.html" class="text-white hover:text-teal-200 font-semibold">Home</a>
+          <a href="kampus.html" class="text-white hover:text-teal-200 font-semibold">Kampus</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
+          <a href="beasiswa.html" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
+          <a href="blog.html" class="text-white hover:text-teal-200 font-semibold">Blog</a>
+          <a href="event.html" class="text-white hover:text-teal-200 font-semibold">Event</a>
+          <a href="layanan.html" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
             <i class="fa-solid fa-handshake text-teal-500"></i>
             <span>Donasi</span>
           </button>
-          <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
-        </div>
-
-        <div class="md:hidden">
-          <button id="menu-btn" class="text-white focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
-          </button>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
         </div>
       </div>
-    </div>
-
-    <div id="mobile-menu" class="absolute w-full bg-[#00505a] hidden flex flex-col space-y-3 p-4 md:hidden shadow-lg">
-      <a href="index.html" class="text-white hover:text-teal-200 font-semibold">Home</a>
-      <a href="kampus.html" class=" text-teal-200 font-semibold">Kampus</a>
-      <a href="jalurmasuk.html" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
-      <a href="beasiswa.html" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
-      <a href="#" class="text-white hover:text-teal-200 font-semibold">Blog</a>
-      <a href="#" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
-      <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
-      <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
-        <i class="fa-solid fa-handshake text-teal-500"></i>
-        <span>Donasi</span>
-      </button>
-      <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
-    </div>
-</header>
+    </header>
 
  <section class="relative w-full h-[60vh] bg-cover bg-center" style="background-image: url('img/itb.jpg');">
     <div class="absolute inset-0 bg-black/50"></div>

@@ -59,21 +59,24 @@
     </style>
   </head>
   <body class="font-sans bg-gray-50">
-    <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+   <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+      <!-- ... existing header code ... -->
       <div class="container mx-auto px-4 lg:px-8">
         <div class="flex justify-between items-center py-4">
           <div class="flex items-center space-x-2">
+            <!-- Placeholder for logo -->
             <img class="w-20" src="img/Logo santrihub.png" alt="Santri Hub" />
           </div>
 
-          <nav id="navbar" class="hidden md:flex space-x-8">
-            <a href="home.html" class="hover:text-teal-500 font-bold">Home</a>
+          <nav id="navbar" class="hidden md:flex space-x-6">
+            <a href="home.html" class="hover:text-teal-400 font-bold">Home</a>
             <a href="kampus.html" class="text-teal-400 font-bold">Kampus</a>
-            <a href="jalurmasuk.html" class="hover:text-teal-500 font-bold">Jalur Masuk</a>
-            <a href="beasiswa.html" class="hover:text-teal-500 font-bold">Beasiswa</a>
-            <a href="blog.html" class="hover:text-teal-500 font-bold">Blog</a>
+            <a href="jalurmasuk.html" class="hover:text-teal-400 font-bold">Jalur Masuk</a>
+            <a href="beasiswa.html" class="hover:text-teal-400 font-bold">Beasiswa</a>
+            <a href="event.html" class="hover:text-teal-400 font-bold">Event</a>
+            <a href="blog.html" class="hover:text-teal-400 font-bold">Blog</a>
             <div class="relative group">
-              <div class="flex items-center hover:text-teal-500 transition-colors cursor-pointer font-bold">
+              <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold">
                 <span>Layanan</span>
                 <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
               </div>
@@ -92,29 +95,30 @@
             <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
           </div>
 
+          <!-- Hamburger Menu Icon (Font Awesome) -->
           <div class="md:hidden">
             <button id="menu-btn" class="text-white focus:outline-none">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-              </svg>
+              <i class="fa-solid fa-bars w-6 h-6"></i>
             </button>
           </div>
         </div>
-      </div>
 
-      <div id="mobile-menu" class="absolute w-full bg-[#00505a] hidden flex flex-col space-y-3 p-4 md:hidden shadow-lg">
-        <a href="index.html" class="text-white hover:text-teal-200 font-semibold">Home</a>
-        <a href="kampus.html" class="text-teal-200 font-semibold">Kampus</a>
-        <a href="jalurmasuk.html" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
-        <a href="beasiswa.html" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
-        <a href="#" class="text-white hover:text-teal-200 font-semibold">Blog</a>
-        <a href="#" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
-        <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
-        <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
-          <i class="fa-solid fa-handshake text-teal-500"></i>
-          <span>Donasi</span>
-        </button>
-        <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 pb-4">
+          <a href="home.html" class="text-white hover:text-teal-200 font-semibold">Home</a>
+          <a href="kampus.html" class="text-white hover:text-teal-200 font-semibold">Kampus</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
+          <a href="beasiswa.html" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
+          <a href="blog.html" class="text-white hover:text-teal-200 font-semibold">Blog</a>
+          <a href="event.html" class="text-white hover:text-teal-200 font-semibold">Event</a>
+          <a href="layanan.html" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+            <i class="fa-solid fa-handshake text-teal-500"></i>
+            <span>Donasi</span>
+          </button>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+        </div>
       </div>
     </header>
 
@@ -598,28 +602,29 @@
 
       // 'card-fade-in' ditambahkan untuk animasi
       const html = `
-        <div class="card-fade-in bg-white rounded-lg shadow-md overflow-hidden font-sans transition-transform duration-300 hover:-translate-y-2 flex flex-col h-full" style="animation-delay: ${index * 100}ms; opacity: 0;">
-          <div class="relative h-48"> 
+        <div class="bg-white rounded-lg shadow-md overflow-hidden font-sans transition-transform duration-300 hover:-translate-y-2 flex flex-col h-full">
+          <div class="relative h-40"> 
             <img src="${item.img}" alt="Logo ${item.nama}" class="h-full w-full "> 
             
             <span class="absolute top-0 left-0 ${statusColor} text-[11px] font-bold px-3 py-1.5 rounded-br-xl z-10">${item.dynamicStatus}</span>
-            <span class=nx"absolute top-0 right-0 ${kategoriColor} text-white text-[11px] font-bold px-3 py-1.5 rounded-bl-xl z-10">${item.kategori}</span>
+            <span class="absolute top-0 right-0 ${kategoriColor} text-white text-[11px] font-bold px-3 py-1.5 rounded-bl-xl z-10">${item.kategori}</span>
+            
             <span class="absolute bottom-1.5 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">${item.jenjang}</span>
             <div class="absolute bottom-1.5 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>${item.views}</span></div>
           </div>
           
           <div class="grid grid-rows-[auto_1fr] flex-grow">
             <div class="flex justify-center items-center gap-1 text-xs px-5 py-2">
-              <div class="flex items-center gap-1 text-black-700 px-1 py-1 rounded-md font-medium">
+              <div class="flex items-center gap-1 bg-blue-100 text-blue-700 px-1 py-1 rounded-md font-medium">
                 <i class="fa-regular fa-calendar-check"></i>
                 <span>${item.tanggalMulai}</span>
               </div>
-              <div class="flex items-center gap-1 text-red-700 px-1 py-1 rounded-md font-medium">
+              <div class="flex items-center gap-1 bg-red-100 text-red-700 px-1 py-1 rounded-md font-medium">
                 <i class="fa-solid fa-calendar-xmark"></i>
                 <span>${item.tanggalSelesai}</span>
               </div>
             </div>
-            <div class="bg-[#00505a] text-white p-2 text-center flex flex-col justify-center">
+            <div class="bg-[#00505a] text-white p-1 text-center flex flex-col justify-center">
               <h3 class="font-bold text-base">${item.nama}</h3>
               <div class="flex justify-center items-center gap-2 mt-1">
                 <span class="fi fi-${flagCode} text-xs"></span> 
