@@ -6,6 +6,7 @@
     <title>Detail Kampus - Santri Hub</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/7.2.1/css/flag-icons.min.css" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
 
@@ -27,11 +28,11 @@
       @keyframes fadeInUp {
         from {
           opacity: 0;
-          transform: translateY(40px);
+          /* transform: translateY(40px); */ /* Dihapus agar hover-scale berfungsi */
         }
         to {
           opacity: 1;
-          transform: translateY(0);
+          /* transform: translateY(0); */ /* Dihapus agar hover-scale berfungsi */
         }
       }
 
@@ -58,21 +59,24 @@
     </style>
   </head>
   <body class="font-sans bg-gray-50">
-    <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+   <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+      <!-- ... existing header code ... -->
       <div class="container mx-auto px-4 lg:px-8">
         <div class="flex justify-between items-center py-4">
           <div class="flex items-center space-x-2">
+            <!-- Placeholder for logo -->
             <img class="w-20" src="img/Logo santrihub.png" alt="Santri Hub" />
           </div>
 
-          <nav id="navbar" class="hidden md:flex space-x-8">
-            <a href="home.html" class="hover:text-teal-500 font-bold">Home</a>
+          <nav id="navbar" class="hidden md:flex space-x-6">
+            <a href="home.html" class="hover:text-teal-400 font-bold">Home</a>
             <a href="kampus.html" class="text-teal-400 font-bold">Kampus</a>
-            <a href="jalurmasuk.html" class="hover:text-teal-500 font-bold">Jalur Masuk</a>
-            <a href="beasiswa.html" class="hover:text-teal-500 font-bold">Beasiswa</a>
-            <a href="blog.html" class="hover:text-teal-500 font-bold">Blog</a>
+            <a href="jalurmasuk.html" class="hover:text-teal-400 font-bold">Jalur Masuk</a>
+            <a href="beasiswa.html" class="hover:text-teal-400 font-bold">Beasiswa</a>
+            <a href="event.html" class="hover:text-teal-400 font-bold">Event</a>
+            <a href="blog.html" class="hover:text-teal-400 font-bold">Blog</a>
             <div class="relative group">
-              <div class="flex items-center hover:text-teal-500 transition-colors cursor-pointer font-bold">
+              <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold">
                 <span>Layanan</span>
                 <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
               </div>
@@ -91,29 +95,30 @@
             <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
           </div>
 
+          <!-- Hamburger Menu Icon (Font Awesome) -->
           <div class="md:hidden">
             <button id="menu-btn" class="text-white focus:outline-none">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-              </svg>
+              <i class="fa-solid fa-bars w-6 h-6"></i>
             </button>
           </div>
         </div>
-      </div>
 
-      <div id="mobile-menu" class="absolute w-full bg-[#00505a] hidden flex flex-col space-y-3 p-4 md:hidden shadow-lg">
-        <a href="index.html" class="text-white hover:text-teal-200 font-semibold">Home</a>
-        <a href="kampus.html" class="text-teal-200 font-semibold">Kampus</a>
-        <a href="jalurmasuk.html" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
-        <a href="beasiswa.html" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
-        <a href="#" class="text-white hover:text-teal-200 font-semibold">Blog</a>
-        <a href="#" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
-        <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
-        <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
-          <i class="fa-solid fa-handshake text-teal-500"></i>
-          <span>Donasi</span>
-        </button>
-        <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 pb-4">
+          <a href="home.html" class="text-white hover:text-teal-200 font-semibold">Home</a>
+          <a href="kampus.html" class="text-white hover:text-teal-200 font-semibold">Kampus</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
+          <a href="beasiswa.html" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
+          <a href="blog.html" class="text-white hover:text-teal-200 font-semibold">Blog</a>
+          <a href="event.html" class="text-white hover:text-teal-200 font-semibold">Event</a>
+          <a href="layanan.html" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+            <i class="fa-solid fa-handshake text-teal-500"></i>
+            <span>Donasi</span>
+          </button>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+        </div>
       </div>
     </header>
 
@@ -131,112 +136,127 @@
         <h2 class="max-w-6xl mx-auto bg-[#02b7b5] text-white text-2xl font-bold p-4 rounded-t-lg text-center shadow-md">Jalur Masuk Universitas Indonesia</h2>
 
         <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 bg-white p-6 rounded-b-lg shadow-md">
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg transform transition-transform hover:scale-105 group border border-gray-100 bg-white p-3">
-            <div class="relative h-48 w-full bg-cover bg-center rounded-lg" style="background-image: url('img/latar.png')">
-              <div class="absolute inset-0 flex justify-center items-center p-6">
-                <img src="img/ui3.png" alt="Logo Kampus" class="max-w-full max-h-full object-contain" />
+          <a href="#" class="card-fade-in block rounded-xl shadow-gray-500 shadow-[0_0_12px] transform transition-transform hover:scale-105 group border border-gray-100 bg-white overflow-hidden">
+            <div class="px-1.5 pt-1.5">
+              <div class="relative h-56 w-full bg-cover bg-center rounded-t-lg" style="background-image: url('img/latar.png')">
+                <div class="absolute inset-0 flex justify-center items-center p-4">
+                  <img src="img/ui3.png" alt="Logo Kampus" class="max-w-full max-h-full object-contain" />
+                </div>
+                <span class="absolute -top-2 -left-2 bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-br-lg z-20"> Tutup </span>
+                <div class="absolute top-2 left-2 text-cyan-400 text-lg">
+                  <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <span class="absolute bottom-[-18px] left-1/2 -translate-x-1/2 bg-[#02b7b5] text-white text-xs font-semibold px-4 py-1.5 rounded-bl-lg rounded-tr-lg z-10 border-2 border-white whitespace-nowrap"> Jalur Ujian </span>
               </div>
 
-              <span class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-bl-lg z-20"> Tutup </span>
-
-              <div class="absolute top-2 left-2 text-cyan-400 text-lg">
-                <i class="fa-solid fa-sparkles"></i>
+              <div class="pt-10 pb-0 flex justify-center space-x-4 items-center text-[11px] text-gray-700">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-check text-gray-500"></i>
+                  <span>09 Mei 2025</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-xmark text-red-500"></i>
+                  <span>13 Jun 2025</span>
+                </div>
               </div>
-
-              <span class="absolute bottom-[-14px] left-1/2 -translate-x-1/2 bg-[#02b7b5] text-white text-xs font-semibold px-4 py-1.5 rounded-full z-10 border-2 border-white whitespace-nowrap"> Jalur Ujian </span>
             </div>
-
-            <div class="p-4 pt-8 flex justify-between items-center text-sm text-gray-700">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-gray-500"></i>
-                <span>9 May 2025</span>
+            <div class="">
+              <div class="bg-[#02b7b5] text-white p-4 flex flex-col flex-grow text-center justify-center rounded-b-xl" style="min-height: 80px">
+                <h4 class="text-xs font-bold text-white">Ujian Seleksi Mandiri IPB (SM-UI)</h4>
               </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-red-500"></i>
-                <span>13 Jun 2025</span>
-              </div>
-            </div>
-
-            <div class="bg-[#02b7b5] text-white p-4 flex flex-col flex-grow text-center justify-center rounded-lg" style="min-height: 80px">
-              <h4 class="text-xs font-bold text-white">Ujian Seleksi Mandiri IPB (SM-IPB)</h4>
             </div>
           </a>
 
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg transform transition-transform hover:scale-105 group border border-gray-100 bg-white p-3">
-            <div class="relative h-48 w-full bg-cover bg-center rounded-lg" style="background-image: url('img/latar.png')">
-              <div class="absolute inset-0 flex justify-center items-center p-6">
-                <img src="img/ui3.png" alt="Logo Kampus" class="max-w-full max-h-full object-contain" />
+          <a href="#" class="card-fade-in block rounded-xl shadow-gray-500 shadow-[0_0_12px] transform transition-transform hover:scale-105 group border border-gray-100 bg-white overflow-hidden">
+            <div class="px-1.5 pt-1.5">
+              <div class="relative h-56 w-full bg-cover bg-center rounded-t-lg" style="background-image: url('img/latar.png')">
+                <div class="absolute inset-0 flex justify-center items-center p-6">
+                  <img src="img/ui3.png" alt="Logo Kampus" class="max-w-full max-h-full object-contain" />
+                </div>
+                <span class="absolute -top-2 -left-2 bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-br-lg z-20"> Tutup </span>
+                <div class="absolute top-2 left-2 text-cyan-400 text-lg">
+                  <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <span class="absolute bottom-[-18px] left-1/2 -translate-x-1/2 bg-[#02b7b5] text-white text-xs font-semibold px-4 py-1.5 rounded-bl-lg rounded-tr-lg z-10 border-2 border-white whitespace-nowrap"> Jalur Kemitraan </span>
               </div>
-              <span class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-bl-lg z-20"> Tutup </span>
-              <div class="absolute top-2 left-2 text-cyan-400 text-lg">
-                <i class="fa-solid fa-sparkles"></i>
+
+              <div class="pt-10 pb-0 flex justify-center space-x-4 items-center text-[11px] text-gray-700">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-check text-gray-500"></i>
+                  <span>05 Mar 2025</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-xmark text-red-500"></i>
+                  <span>05 Jun 2025</span>
+                </div>
               </div>
-              <span class="absolute bottom-[-14px] left-1/2 -translate-x-1/2 bg-[#02b7b5] text-white text-xs font-semibold px-4 py-1.5 rounded-full z-10 border-2 border-white whitespace-nowrap"> Jalur Kemitraan </span>
             </div>
-            <div class="p-4 pt-8 flex justify-between items-center text-sm text-gray-700">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-gray-500"></i>
-                <span>05 Mar 2025</span>
+            <div class="">
+              <div class="bg-[#02b7b5] text-white p-4 flex flex-col flex-grow text-center justify-center rounded-b-xl" style="min-height: 80px">
+                <h4 class="text-xs font-bold text-white">Jalur Beasiswa Utusan Daerah (BUD) UI</h4>
               </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-red-500"></i>
-                <span>05 Jun 2025</span>
-              </div>
-            </div>
-            <div class="bg-[#02b7b5] text-white p-4 flex flex-col flex-grow text-center justify-center rounded-lg" style="min-height: 80px">
-              <h4 class="text-xs font-bold text-white">Jalur Beasiswa Utusan Daerah (BUD) IPB</h4>
             </div>
           </a>
 
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg transform transition-transform hover:scale-105 group border border-gray-100 bg-white p-3">
-            <div class="relative h-48 w-full bg-cover bg-center rounded-lg" style="background-image: url('img/latar.png')">
-              <div class="absolute inset-0 flex justify-center items-center p-6">
-                <img src="img/ui3.png" alt="Logo Kampus" class="max-w-full max-h-full object-contain" />
+          <a href="#" class="card-fade-in block rounded-xl shadow-gray-500 shadow-[0_0_12px] transform transition-transform hover:scale-105 group border border-gray-100 bg-white overflow-hidden">
+            <div class="px-1.5 pt-1.5">
+              <div class="relative h-56 w-full bg-cover bg-center rounded-t-lg" style="background-image: url('img/latar.png')">
+                <div class="absolute inset-0 flex justify-center items-center p-6">
+                  <img src="img/ui3.png" alt="Logo Kampus" class="max-w-full max-h-full object-contain" />
+                </div>
+                <span class="absolute -top-2 -left-2 bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-br-lg z-20"> Tutup </span>
+                <div class="absolute top-2 left-2 text-cyan-400 text-lg">
+                  <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <span class="absolute bottom-[-18px] left-1/2 -translate-x-1/2 bg-[#02b7b5] text-white text-xs font-semibold px-4 py-1.5 rounded-bl-lg rounded-tr-lg z-10 border-2 border-white whitespace-nowrap"> Jalur Prestasi </span>
               </div>
-              <span class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-bl-lg z-20"> Tutup </span>
-              <div class="absolute top-2 left-2 text-cyan-400 text-lg">
-                <i class="fa-solid fa-sparkles"></i>
+
+              <div class="pt-10 pb-0 flex justify-center space-x-4 items-center text-[11px] text-gray-700">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-check text-gray-500"></i>
+                  <span>05 Mar 2025</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-xmark text-red-500"></i>
+                  <span>05 Jun 2025</span>
+                </div>
               </div>
-              <span class="absolute bottom-[-14px] left-1/2 -translate-x-1/2 bg-[#02b7b5] text-white text-xs font-semibold px-4 py-1.5 rounded-full z-10 border-2 border-white whitespace-nowrap"> Jalur Prestasi </span>
             </div>
-            <div class="p-4 pt-8 flex justify-between items-center text-sm text-gray-700">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-gray-500"></i>
-                <span>05 May 2025</span>
+            <div class="">
+              <div class="bg-[#02b7b5] text-white p-4 flex flex-col flex-grow text-center justify-center rounded-b-xl" style="min-height: 80px">
+                <h4 class="text-xs font-bold text-white">Jalur Prestasi Nasional dan Internasional (PIN) UI</h4>
               </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-red-500"></i>
-                <span>05 Jun 2025</span>
-              </div>
-            </div>
-            <div class="bg-[#02b7b5] text-white p-4 flex flex-col flex-grow text-center justify-center rounded-lg" style="min-height: 80px">
-              <h4 class="text-xs font-bold text-white">Jalur Prestasi Nasional dan Internasional (PIN) IPB</h4>
             </div>
           </a>
 
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg transform transition-transform hover:scale-105 group border border-gray-100 bg-white p-3">
-            <div class="relative h-48 w-full bg-cover bg-center rounded-lg" style="background-image: url('img/latar.png')">
-              <div class="absolute inset-0 flex justify-center items-center p-6">
-                <img src="img/ui3.png" alt="Logo Kampus" class="max-w-full max-h-full object-contain" />
+          <a href="#" class="card-fade-in block rounded-xl shadow-gray-500 shadow-[0_0_12px] transform transition-transform hover:scale-105 group border border-gray-100 bg-white overflow-hidden">
+            <div class="px-1.5 pt-1.5">
+              <div class="relative h-56 w-full bg-cover bg-center rounded-t-lg" style="background-image: url('img/latar.png')">
+                <div class="absolute inset-0 flex justify-center items-center p-6">
+                  <img src="img/ui3.png" alt="Logo Kampus" class="max-w-full max-h-full object-contain" />
+                </div>
+                <span class="absolute -top-2 -left-2 bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-br-lg z-20"> Tutup </span>
+                <div class="absolute top-2 left-2 text-cyan-400 text-lg">
+                  <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <span class="absolute bottom-[-18px] left-1/2 -translate-x-1/2 bg-[#02b7b5] text-white text-xs font-semibold px-4 py-1.5 rounded-bl-lg rounded-tr-lg z-10 border-2 border-white whitespace-nowrap"> Jalur Ketua Osis </span>
               </div>
-              <span class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-bl-lg z-20"> Tutup </span>
-              <div class="absolute top-2 left-2 text-cyan-400 text-lg">
-                <i class="fa-solid fa-sparkles"></i>
+
+              <div class="pt-10 pb-0 flex justify-center space-x-4 items-center text-[11px] text-gray-700">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-check text-gray-500"></i>
+                  <span>05 Mar 2025</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-xmark text-red-500"></i>
+                  <span>05 Jun 2025</span>
+                </div>
               </div>
-              <span class="absolute bottom-[-14px] left-1/2 -translate-x-1/2 bg-[#02b7b5] text-white text-xs font-semibold px-4 py-1.5 rounded-full z-10 border-2 border-white whitespace-nowrap"> Jalur Ketua Osis </span>
             </div>
-            <div class="p-4 pt-8 flex justify-between items-center text-sm text-gray-700">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-gray-500"></i>
-                <span>05 May 2025</span>
+            <div class="">
+              <div class="bg-[#02b7b5] text-white p-4 flex flex-col flex-grow text-center justify-center rounded-b-xl" style="min-height: 80px">
+                <h4 class="text-xs font-bold text-white">Jalur Ketua OSIS UI</h4>
               </div>
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-calendar-days text-red-500"></i>
-                <span>05 Jun 2025</span>
-              </div>
-            </div>
-            <div class="bg-[#02b7b5] text-white p-4 flex flex-col flex-grow text-center justify-center rounded-lg" style="min-height: 80px">
-              <h4 class="text-xs font-bold text-white">Jalur Ketua OSIS IPB</h4>
             </div>
           </a>
         </div>
@@ -251,256 +271,9 @@
       <section class="container mx-auto px-4 lg:px-3 py-10">
         <h2 class="max-w-6xl mx-auto bg-[#02b7b5] text-white text-2xl font-bold p-4 rounded-t-lg text-center shadow-md">Beasiswa Universitas Indonesia</h2>
 
-        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 bg-white p-6 rounded-b-lg shadow-md">
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-36">
-              <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-1 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-1 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a] text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Ajinomoto</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34">
-              <img src="img/Beasiswa-AStra-1.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-1 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-1 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a] text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Astra</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34">
-              <img src="img/KIP-Kuliah.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-1 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-1 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a] text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-start">
-                <h3 class="font-bold text-base">Beasiswa KIP Kuliah</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34">
-              <img src="img/Beasiswa-MABA3.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-1 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-1 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a] text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Maba3</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Cipta-Pelita.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-1 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-1 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a] text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Cipta Pelita</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-DMH-Academy.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-1 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-1 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <!-- Diubah dari mb-4 ke py-4 -->
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a] text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-sm">Beasiswa DMH Academy</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Eduzi.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-1 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-1 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a] text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Eduzi</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 ">
-              <img src="img/Beasiswa-Gongbu.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-1 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-1 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a] text-white rounded-md p-5 mx-4 mb-2 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Gongbu</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
+       <div id="beasiswaContainer" class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 bg-white p-6 rounded-b-lg shadow-md">
+  </div>
+          </div>
 
         <div class="text-center mt-10">
           <button class="bg-pink-500 text-white font-semibold px-8 py-3 rounded-lg shadow-md transition-all duration-300 transform hover:scale-105">
@@ -552,7 +325,6 @@
             <div class="mt-6">
               <h5 class="text-lg font-semibold mb-3">Ikuti Kami</h5>
               <div class="flex space-x-5">
-                <!-- Facebook -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
                   <span class="sr-only">Facebook</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -563,18 +335,16 @@
                     />
                   </svg>
                 </a>
-                <!-- Instagram -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
                   <span class="sr-only">Instagram</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path
                       fill-rule="evenodd"
-                      d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.217.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122s-.013 3.056-.06 4.122c-.05 1.065-.218 1.79-.465 2.428a4.908 4.908 0 0 1-1.153 1.772 4.908 4.908 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06s-3.056-.013-4.122-.06c-1.065-.05-1.79-.218-2.428-.465a4.908 4.908 0 0 1-1.772-1.153 4.908 4.908 0 0 1-1.153-1.772c-.247-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12s.013-3.056.06-4.122c.05-1.065.218-1.79.465-2.428a4.908 4.908 0 0 1 1.153-1.772A4.908 4.908 0 0 1 5.45 2.525c.637-.247 1.363-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 1.802c-2.67 0-2.987.01-4.042.059-1.03.048-1.63.208-2.12.42-.52.217-.958.5-1.387 1.002-.45.43-.785.867-1.002 1.387-.213.49-.372 1.09-.42 2.12-.048 1.054-.059 1.372-.059 4.042s.01 2.987.059 4.042c.048 1.03.208 1.63.42 2.12.217.52.5 1.03.95 1.48s.96.73 1.48.95c.49.213 1.09.372 2.12.42 1.054.048 1.372.059 4.042.059s2.987-.01 4.042-.059c1.03-.048 1.63-.208 2.12-.42.52-.217 1.03-.5 1.48-.95s.73-.96.95-1.48c.213-.49.372-1.09.42-2.12.048-1.054.059-1.372.059-4.042s-.01-2.987-.059-4.042c-.048-1.03-.208-1.63-.42-2.12-.217-.52-.5-1.03-.95-1.48s-.96-.73-1.48-.95c-.49-.213-1.09-.372-2.12-.42C14.987 3.813 14.67 3.802 12 3.802zm0 2.953c-2.828 0-5.12 2.292-5.12 5.12s2.292 5.12 5.12 5.12 5.12-2.292 5.12-5.12-2.292-5.12-5.12-5.12zm0 8.44a3.32 3.32 0 1 1 0-6.64 3.32 3.32 0 0 1 0 6.64zm4.11-8.23a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"
+                      d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.217.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122s-.013 3.056-.06 4.122c-.05 1.065-.218 1.79-.465 2.428a4.908 4.908 0 0 1-1.153 1.772 4.908 4.908 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06s-3.056-.013-4.122-.06c-1.065-.05-1.79-.218-2.428-.465a4.908 4.908 0 0 1-1.772-1.153 4.908 4.908 0 0 1-1.153-1.772c-.247-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12s.013-3.056.06-4.122c.05-1.065.218 1.79.465-2.428a4.908 4.908 0 0 1 1.153-1.772A4.908 4.908 0 0 1 5.45 2.525c.637-.247 1.363-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 1.802c-2.67 0-2.987.01-4.042.059-1.03.048-1.63.208-2.12.42-.52.217-.958.5-1.387 1.002-.45.43-.785.867-1.002 1.387-.213.49-.372 1.09-.42 2.12-.048 1.054-.059 1.372-.059 4.042s.01 2.987.059 4.042c.048 1.03.208 1.63.42 2.12.217.52.5 1.03.95 1.48s.96.73 1.48.95c.49.213 1.09.372 2.12.42 1.054.048 1.372.059 4.042.059s2.987-.01 4.042-.059c1.03-.048 1.63-.208 2.12-.42.52-.217 1.03-.5 1.48-.95s.73-.96.95-1.48c.213-.49.372-1.09.42-2.12.048-1.054.059-1.372.059-4.042s-.01-2.987-.059-4.042c-.048-1.03-.208-1.63-.42-2.12-.217-.52-.5-1.03-.95-1.48s-.96-.73-1.48-.95c-.49-.213-1.09-.372-2.12-.42C14.987 3.813 14.67 3.802 12 3.802zm0 2.953c-2.828 0-5.12 2.292-5.12 5.12s2.292 5.12 5.12 5.12 5.12-2.292 5.12-5.12-2.292-5.12-5.12-5.12zm0 8.44a3.32 3.32 0 1 1 0-6.64 3.32 3.32 0 0 1 0 6.64zm4.11-8.23a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"
                       clip-rule="evenodd"
                     />
                   </svg>
                 </a>
-                <!-- Twitter -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter">
                   <span class="sr-only">Twitter</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -583,7 +353,6 @@
                     />
                   </svg>
                 </a>
-                <!-- LinkedIn -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
                   <span class="sr-only">LinkedIn</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -594,7 +363,6 @@
                     />
                   </svg>
                 </a>
-                <!-- TikTok -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="TikTok">
                   <span class="sr-only">TikTok</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -603,7 +371,6 @@
                     />
                   </svg>
                 </a>
-                <!-- YouTube -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
                   <span class="sr-only">YouTube</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -625,26 +392,254 @@
       </div>
     </footer>
 
-    <script>
-      const menuBtn = document.getElementById("menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
+   <script>
+  // --- 1. Data Beasiswa Anda ---
+  const beasiswaData = [
+    {
+      nama: "Beasiswa Astra",
+      img: "img/Beasiswa-AStra-1.png",
+      kategori: "Dalam Negeri",
+      tanggalMulai: "1 Apr 2026",
+      tanggalSelesai: "31 Dec 2026",
+      jenjang: "S1",
+      views: "3.2k",
+      negara: "Indonesia",
+    },
+    {
+      nama: "Beasiswa Gongbu",
+      img: "img/Beasiswa-Gongbu.png",
+      kategori: "Dalam Negeri",
+      tanggalMulai: "26 Agu 2025",
+      tanggalSelesai: "30 Nov 2025",
+      jenjang: "SMA, D1, D2, D4, S1, S2",
+      views: "3.9k",
+      negara: "Indonesia",
+    },
+    {
+      nama: "KIP Kuliah",
+      img: "img/KIP-Kuliah.png",
+      kategori: "Dalam Negeri",
+      tanggalMulai: "4 Feb 2026",
+      tanggalSelesai: "31 Okt 2026",
+      jenjang: "D4/S1",
+      views: "2.8k",
+      negara: "Indonesia",
+    },
+    {
+      nama: "Beasiswa Ajinomoto",
+      img: "img/Beasiswa-Ajinomoto.png",
+      kategori: "Luar Negeri",
+      tanggalMulai: "3 Jan 2025",
+      tanggalSelesai: "9 Mar 2025",
+      jenjang: "S1",
+      views: "1.5k",
+      negara: "Jepang",
+    },
+    {
+      nama: "Beasiswa Cahaya Prestasi",
+      img: "img/Beasiswa-Cahaya-Prestasi.png",
+      kategori: "Dalam Negeri",
+      tanggalMulai: "21 Jun 2025",
+      tanggalSelesai: "01 Des 2025",
+      jenjang: "SD, SMP, SMA, D4, S1",
+      views: "1.5k",
+      negara: "Indonesia",
+    },
+    {
+      nama: "Beasiswa Cipta Pelita",
+      img: "img/Beasiswa-Cipta-Pelita.png",
+      kategori: "Dalam Negeri",
+      tanggalMulai: "28 Jul 2025",
+      tanggalSelesai: "31 Okt 2025",
+      jenjang: "SMA, D1, D2, D3, D4, S1, S2",
+      views: "5.1k",
+      negara: "Indonesia",
+    },
+    {
+      nama: "Beasiswa DMH Academy",
+      img: "img/Beasiswa-DMH-Academy.png",
+      kategori: "Dalam Negeri",
+      tanggalMulai: "31 Jul 2025",
+      tanggalSelesai: "31 Okt 2025",
+      jenjang: "SMP, SMA, D3, D4, S1",
+      views: "10.5k",
+      negara: "Indonesia",
+    },
+    {
+      nama: "Beasiswa Eduzi",
+      img: "img/Beasiswa-Eduzi.png",
+      kategori: "Dalam Negeri",
+      tanggalMulai: "10 Agu 2025",
+      tanggalSelesai: "30 Nov 2025",
+      jenjang: "SMA, D3, D4, S1",
+      views: "4.2k",
+      negara: "Indonesia",
+    },
+  ];
 
-      menuBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
+  // --- 2. Fungsi Helper (Peta Bendera & Parser Tanggal) ---
+  const flagMap = {
+    Indonesia: "id",
+    Indoenesia: "id",
+    Jepang: "jp",
+  };
 
-        if (mobileMenu.classList.contains("hidden")) {
-          menuBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>`;
-        } else {
-          menuBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+  function getFlagCode(negara) {
+    return flagMap[negara] || "xx"; // 'xx' adalah kode bendera default
+  }
+
+  // (CATATAN: Hari ini diset ke 1 November 2025 untuk demo)
+  // Ganti ini ke 'new Date()' untuk tanggal hari ini yang sebenarnya
+  const today = new Date("2025-11-15T10:00:00");
+  today.setHours(0, 0, 0, 0);
+
+  const threeMonthsFromNow = new Date(today);
+  threeMonthsFromNow.setMonth(today.getMonth() + 3);
+  threeMonthsFromNow.setHours(0, 0, 0, 0);
+
+  const monthNameToIndex = {
+    Jan: 0, Feb: 1, Mar: 2, Apr: 3, Mei: 4, Jun: 5,
+    Jul: 6, Agu: 7, Sep: 8, Okt: 9, Nov: 10, Des: 11,
+    Januari: 0, Februari: 1, Maret: 2, April: 3,
+    Juni: 5, Juli: 6, Agustus: 7, September: 8,
+    Oktober: 9, November: 10, Desember: 11,
+  };
+
+  function parseDate(dateString) {
+    if (!dateString) return null;
+    const parts = dateString.split(" ");
+    if (parts.length < 3) return null;
+    const day = parseInt(parts[0], 10);
+    const monthIndex = monthNameToIndex[parts[1]];
+    const year = parseInt(parts[2], 10);
+    if (!isNaN(day) && monthIndex !== undefined && !isNaN(year)) {
+      return new Date(year, monthIndex, day);
+    }
+    return null;
+  }
+
+  // --- 3. Logika Proses dan Urutkan Data ---
+  const statusPriority = {
+    Buka: 1,
+    Segera: 2,
+    Tutup: 3,
+  };
+
+  const processedBeasiswaData = beasiswaData
+    .map((item) => {
+      const startDate = parseDate(item.tanggalMulai);
+      const endDate = parseDate(item.tanggalSelesai);
+      let dynamicStatus = "Tutup"; // Default
+
+      if (startDate && endDate) {
+        if (today >= startDate && today <= endDate) {
+          dynamicStatus = "Buka";
+        } else if (today < startDate && startDate <= threeMonthsFromNow) {
+          dynamicStatus = "Segera";
         }
-      });
+      }
+      return { ...item, startDate, endDate, dynamicStatus };
+    })
+    
+    // --- PERUBAHAN LOGIKA SORTING DI SINI ---
+    .sort((a, b) => {
+      // 1. Urutkan berdasarkan status (Buka -> Segera -> Tutup)
+      const priorityA = statusPriority[a.dynamicStatus];
+      const priorityB = statusPriority[b.dynamicStatus];
+      if (priorityA !== priorityB) {
+        return priorityA - priorityB;
+      }
+      
+      // 2. Jika statusnya sama, urutkan berdasarkan TANGGAL MULAI (yang paling awal duluan)
+      if (a.startDate && b.startDate) {
+        // Bandingkan waktu untuk menghindari kesalahan
+        if (a.startDate.getTime() !== b.startDate.getTime()) {
+           return a.startDate - b.startDate;
+        }
+      }
 
-      window.addEventListener("load", () => {
-        const cards = document.querySelectorAll(".card-fade-in");
-        cards.forEach((card, index) => {
-          card.style.animationDelay = `${index * 100}ms`;
-        });
-      });
-    </script>
+      // 3. Jika tanggal mulai juga sama, urutkan berdasarkan TANGGAL SELESAI
+      if (a.endDate && b.endDate) {
+        return a.endDate - b.endDate;
+      }
+      
+      return 0;
+    });
+    // --- AKHIR PERUBAHAN SORTING ---
+
+
+  // --- 4. DOM Element (Hanya Container Beasiswa) ---
+  // Pastikan di HTML Anda ada <div id="beasiswaContainer">
+  const beasiswaContainer = document.getElementById("beasiswaContainer");
+
+  // --- 5. Fungsi Render Utama ---
+  function renderBeasiswa() {
+    if (!beasiswaContainer) {
+      console.error("Error: Elemen #beasiswaContainer tidak ditemukan.");
+      return;
+    }
+
+    beasiswaContainer.innerHTML = ""; // Kosongkan container
+
+    if (processedBeasiswaData.length === 0) {
+      beasiswaContainer.innerHTML = `<p class="text-center text-gray-500 col-span-full">Tidak ada beasiswa ditemukan.</p>`;
+      return;
+    }
+
+    // Loop melalui data yang sudah diurutkan dan render
+    processedBeasiswaData.forEach((item, index) => {
+      const kategoriColor = item.kategori === "Dalam Negeri" ? "bg-blue-800" : "bg-orange-600";
+      
+      // Logika Warna: Buka=Biru, Segera=Kuning, Tutup=Merah
+      const statusColor =
+        item.dynamicStatus === "Buka"
+          ? "bg-blue-700 text-white" 
+          : item.dynamicStatus === "Segera"
+          ? "bg-yellow-400 text-black" 
+          : "bg-red-500 text-white"; 
+
+      const flagCode = getFlagCode(item.negara);
+
+      // 'card-fade-in' ditambahkan untuk animasi
+      const html = `
+        <div class="bg-white rounded-lg shadow-md overflow-hidden font-sans transition-transform duration-300 hover:-translate-y-2 flex flex-col h-full">
+          <div class="relative h-40"> 
+            <img src="${item.img}" alt="Logo ${item.nama}" class="h-full w-full "> 
+            
+            <span class="absolute top-0 left-0 ${statusColor} text-[11px] font-bold px-3 py-1.5 rounded-br-xl z-10">${item.dynamicStatus}</span>
+            <span class="absolute top-0 right-0 ${kategoriColor} text-white text-[11px] font-bold px-3 py-1.5 rounded-bl-xl z-10">${item.kategori}</span>
+            
+            <span class="absolute bottom-1.5 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">${item.jenjang}</span>
+            <div class="absolute bottom-1.5 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>${item.views}</span></div>
+          </div>
+          
+          <div class="grid grid-rows-[auto_1fr] flex-grow">
+            <div class="flex justify-center items-center gap-1 text-xs px-5 py-2">
+              <div class="flex items-center gap-1 bg-blue-100 text-blue-700 px-1 py-1 rounded-md font-medium">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>${item.tanggalMulai}</span>
+              </div>
+              <div class="flex items-center gap-1 bg-red-100 text-red-700 px-1 py-1 rounded-md font-medium">
+                <i class="fa-solid fa-calendar-xmark"></i>
+                <span>${item.tanggalSelesai}</span>
+              </div>
+            </div>
+            <div class="bg-[#00505a] text-white p-1 text-center flex flex-col justify-center">
+              <h3 class="font-bold text-base">${item.nama}</h3>
+              <div class="flex justify-center items-center gap-2 mt-1">
+                <span class="fi fi-${flagCode} text-xs"></span> 
+                <span class="text-sm font-light">${item.negara}</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      beasiswaContainer.innerHTML += html;
+    });
+  }
+
+  // --- 6. Menjalankan Script ---
+  // Panggil fungsi renderBeasiswa saat halaman selesai dimuat
+  document.addEventListener("DOMContentLoaded", renderBeasiswa);
+</script>
   </body>
 </html>

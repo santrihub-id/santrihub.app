@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ/cn6/iR1G4O7Nf2QjDOfEaI/W2Jm08J3Bw6A9/p6k1E6oV9j+k3+T9r5x+Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <style>
         /* Menggunakan font Inter sebagai default */
         body {
@@ -41,7 +41,6 @@
 </head>
 <body class="bg-white">
     <div class="flex min-h-screen">
-      <!-- Kolom Kiri (Gambar Latar Belakang) - Hanya tampil di layar besar -->
       <div id="info-column" class="bg-[#00505A] info-panel-bg hidden lg:block lg:w-1/2 text-white p-12 xl:p-16">
         <div class= "h-full max-w-lg mx-auto">
           <div class="mb-12 flex flex-col items-start text-left">
@@ -150,31 +149,6 @@
         </div>
     </div>
     
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="animated-item">
-            <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">Buat Password</label>
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3">
-                    <i class="fa-solid fa-key text-gray-400 w-5"></i>
-                </span>
-                <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" required
-                    class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow">
-            </div>
-        </div>
-        
-        <div class="animated-item">
-            <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-1">Konfirmasi Password</label>
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3">
-                    <i class="fa-solid fa-key text-gray-400 w-5"></i>
-                </span>
-                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Ulangi password" required
-                    class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow">
-            </div>
-            <p id="passwordError" class="text-red-500 text-xs mt-1 hidden">Password tidak cocok.</p>
-        </div>
-    </div>
-
     <div class="animated-item">
         <label for="jenjang" class="block text-sm font-semibold text-gray-700 mb-1">Jenjang Pendidikan</label>
         <div class="relative">
@@ -188,6 +162,56 @@
                 <option value="s1">S1 (Sarjana)</option>
                 <option value="s2">S2 (Magister)</option>
                 <option value="s3">S3 (Doktor)</option>
+            </select>
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
+            </span>
+        </div>
+    </div>
+
+    <div class="animated-item">
+        <label for="provinsi" class="block text-sm font-semibold text-gray-700 mb-1">Provinsi</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+               <i class="fa-solid fa-map text-gray-400 w-5"></i>
+            </span>
+            <select id="provinsi" name="provinsi" required
+                class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow appearance-none bg-white">
+                <option value="" disabled selected>Pilih Provinsi</option>
+                <option value="DI Yogyakarta">DI Yogyakarta</option>
+                <option value="Jawa Barat">Jawa Barat</option>
+                <option value="Aceh">Aceh</option>
+                <option value="Sumatera Barat">Sumatera Barat</option>
+                <option value="Sumatera Utara">Sumatera Utara</option>
+                <option value="Riau">Riau</option>
+                <option value="Jambi">Jambi</option>
+                <option value="Lampung">Lampung</option>
+            </select>
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
+            </span>
+        </div>
+    </div>
+
+    <div class="animated-item">
+        <label for="kampus" class="block text-sm font-semibold text-gray-700 mb-1">Kampus</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+               <i class="fa-solid fa-university text-gray-400 w-5"></i>
+            </span>
+            <select id="kampus" name="kampus" required
+                class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow appearance-none bg-white">
+                <option value="" disabled selected>Pilih Kampus</option>
+                <option value="ITB">Institut Teknologi Bandung (ITB)</option>
+                <option value="UPI">Universitas Pendidikan Indonesia (UPI)</option>
+                <option value="TELKOM">Universitas Telkom (TEL-U)</option>
+                <option value="UGM">Universitas Gadjah Mada (UGM)</option>
+                <option value="UNHAS">Universitas Hasanuddin (UNHAS)</option>
+                <option value="UNLA">Universitas Langlangbuana (UNLA)</option>
+                <option value="UNILA">Universitas Lampung (UNILA)</option>
+                <option value="UNRI">Universitas Riau (UNRI)</option>
+                <option value="UNAND">Universitas Andalas (UNAND)</option>
+                <option value="UIN">Universitas Islam Negeri (UIN)</option>
             </select>
             <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                 <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
@@ -216,23 +240,15 @@
             </span>
         </div>
     </div>
-</form>
-
-            <div class="animated-item pt-2">
-                <button type="submit"
-                    class="w-full bg-[#00505a] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] transition-all duration-300 ease-in-out transform hover:scale-[1.02]">
-                    Selesaikan Pendaftaran
-                </button>
-            </div>
-        </form>
-
-        <p class="animated-item text-center text-sm text-gray-600 mt-8">
-            Sudah punya akun? <a href="login.html" class="font-semibold text-[#00505a] hover:underline">Masuk di sini</a>.
-        </p>
+    <div class="animated-item pt-2">
+        <button type="submit"
+            class="w-full bg-[#00505a] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] transition-all duration-300 ease-in-out transform hover:scale-[1.02]">
+            Daftar Sekarang
+        </button>
     </div>
+</form> </div>
 </div>
 
-    <!-- Success Modal -->
     <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 transition-opacity duration-300">
         <div class="bg-white rounded-lg shadow-xl p-8 max-w-sm mx-auto text-center transform transition-all scale-95 opacity-0" id="modal-content">
             <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
@@ -242,7 +258,7 @@
             </div>
             <h3 class="text-lg leading-6 font-medium text-gray-900 mt-4">Pendaftaran Berhasil!</h3>
             <div class="mt-2 px-7 py-3">
-                <p class="text-sm text-gray-500">Akun Anda telah berhasil dibuat. Anda akan diarahkan ke halaman dashboard.</p>
+                <p class="text-sm text-gray-500">Akun Anda telah berhasil dibuat. Anda akan diarahkan ke halaman login.</p>
             </div>
             <div class="mt-4">
                 <button id="closeModal" type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-[#00505a] text-base font-medium text-white hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] sm:text-sm">
@@ -277,37 +293,23 @@
             }, 1000);
             
             // Form logic
-            const form = document.getElementById('registrationForm');
-            const passwordInput = document.getElementById('password');
-            const confirmPasswordInput = document.getElementById('confirmPassword');
-            const passwordError = document.getElementById('passwordError');
+            const form = document.getElementById('registrationForm')
             const successModal = document.getElementById('successModal');
             const modalContent = document.getElementById('modal-content');
             const closeModalBtn = document.getElementById('closeModal');
 
+            // --- PERBAIKAN: EVENT LISTENER DITAMBAHKAN ---
             if (form) {
                 form.addEventListener('submit', function(event) {
-                    event.preventDefault();
+                    // 1. Mencegah form terkirim (agar halaman tidak refresh)
+                    event.preventDefault(); 
                     
-                    if (passwordInput.value !== confirmPasswordInput.value) {
-                        passwordError.classList.remove('hidden');
-                        confirmPasswordInput.focus();
-                        confirmPasswordInput.classList.add('border-red-500');
-                        return;
-                    } else {
-                        passwordError.classList.add('hidden');
-                        confirmPasswordInput.classList.remove('border-red-500');
-                    }
-
-                    const formData = new FormData(form);
-                    const data = Object.fromEntries(formData.entries());
-                    delete data.confirmPassword;
-
-                    console.log('Data Pendaftaran Lengkap:', data);
-                    
+                    // 2. Jika kode sampai di sini, browser telah memvalidasi
+                    //    semua bidang 'required'. Saatnya tampilkan modal.
                     showModal();
                 });
             }
+            // --- AKHIR PERBAIKAN ---
 
             // Modal logic
             function showModal() {
@@ -328,7 +330,10 @@
                     successModal.classList.remove('opacity-100');
                     setTimeout(() => {
                         successModal.classList.add('hidden');
-                        alert("Redirecting to dashboard...");
+                        
+                        // PERBAIKAN: Mengarahkan ke login.html
+                        window.location.href = 'login.html';
+                        
                     }, 300);
                 }
             }
@@ -347,4 +352,3 @@
     </script>
 </body>
 </html>
-

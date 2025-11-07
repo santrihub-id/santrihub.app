@@ -36,6 +36,37 @@
       .description-content.expanded {
         max-height: 1000px; /* Tinggi saat expanded */
       }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          /* transform: translateY(40px); Dihapus agar hover-scale berfungsi */
+        }
+        to {
+          opacity: 1;
+          /* transform: translateY(0); Dihapus agar hover-scale berfungsi */
+        }
+      }
+
+      .card-fade-in {
+        animation: fadeInUp 0.5s ease-out forwards;
+        opacity: 0;
+      }
+
+      @keyframes pageFadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      body {
+        animation: pageFadeIn 0.7s ease-in-out;
+        font-family: "Inter", sans-serif;
+      }
+
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
     </style>
     <script>
       tailwind.config = {
@@ -58,30 +89,32 @@
     </script>
   </head>
   <body class="font-sans bg-santri-hub-background text-gray-800">
-    <!-- Header dari user -->
-    <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+   <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+      <!-- ... existing header code ... -->
       <div class="container mx-auto px-4 lg:px-8">
         <div class="flex justify-between items-center py-4">
           <div class="flex items-center space-x-2">
+            <!-- Placeholder for logo -->
             <img class="w-20" src="img/Logo santrihub.png" alt="Santri Hub" />
           </div>
 
-          <nav id="navbar" class="hidden md:flex space-x-8">
+          <nav id="navbar" class="hidden md:flex space-x-6">
             <a href="home.html" class="hover:text-teal-400 font-bold">Home</a>
             <a href="kampus.html" class="hover:text-teal-400 font-bold">Kampus</a>
             <a href="jalurmasuk.html" class="hover:text-teal-400 font-bold">Jalur Masuk</a>
             <a href="beasiswa.html" class="text-teal-400 font-bold">Beasiswa</a>
+            <a href="event.html" class="hover:text-teal-400 font-bold">Event</a>
             <a href="blog.html" class="hover:text-teal-400 font-bold">Blog</a>
             <div class="relative group">
               <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold">
                 <span>Layanan</span>
                 <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
               </div>
-              <div class="absolute left-0 mt-2 w-60 bg-santri-hub-dark text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10">
+              <div class="absolute left-0 mt-2 w-60 bg-santri-hub-dark text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                 <a href="#" class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors"> Grup & Konsultasi Beasiswa </a>
               </div>
             </div>
-            <a href="#" class="hover:text-teal-400 font-bold">Kontak Kami</a>
+            <a href="#" class="hover:text-custom-teal font-bold">Kontak Kami</a>
           </nav>
 
           <div class="hidden md:flex items-center space-x-4">
@@ -92,47 +125,42 @@
             <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
           </div>
 
+          <!-- Hamburger Menu Icon (Font Awesome) -->
           <div class="md:hidden">
             <button id="menu-btn" class="text-white focus:outline-none">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-              </svg>
+              <i class="fa-solid fa-bars w-6 h-6"></i>
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="absolute w-full bg-[#00505a] hidden flex-col space-y-3 p-4 md:hidden shadow-lg">
-        <a href="index.html" class="text-white hover:text-teal-200 font-semibold">Home</a>
-        <a href="kampus.html" class="hover:text-teal-200 font-semibold">Kampus</a>
-        <a href="jalurmasuk.html" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
-        <a href="beasiswa.html" class="text-teal-200 font-semibold">Beasiswa</a>
-        <a href="#" class="text-white hover:text-teal-200 font-semibold">Blog</a>
-        <a href="#" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
-        <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
-        <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
-          <i class="fa-solid fa-handshake text-teal-500"></i>
-          <span>Donasi</span>
-        </button>
-        <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 pb-4">
+          <a href="home.html" class="text-white hover:text-teal-200 font-semibold">Home</a>
+          <a href="kampus.html" class="text-white hover:text-teal-200 font-semibold">Kampus</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
+          <a href="beasiswa.html" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
+          <a href="blog.html" class="text-white hover:text-teal-200 font-semibold">Blog</a>
+          <a href="event.html" class="text-white hover:text-teal-200 font-semibold">Event</a>
+          <a href="layanan.html" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+            <i class="fa-solid fa-handshake text-teal-500"></i>
+            <span>Donasi</span>
+          </button>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+        </div>
       </div>
     </header>
 
-    <!-- ===== AWAL KONTEN HALAMAN ===== -->
-     <section class="relative w-full h-[30vh] bg-cover bg-center" style="background-image: url('img/hal-ui.jpg')">
-        <div class="absolute inset-0 bg-black/40"></div>
-        <div class="relative flex flex-col items-center justify-center h-full text-center text-white px-4">
-        </div>
-      </section>
+    <section class="relative w-full h-[30vh] bg-cover bg-center" style="background-image: url('img/hal-ui.jpg')">
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="relative flex flex-col items-center justify-center h-full text-center text-white px-4"></div>
+    </section>
     <main class="container mx-auto px-4 lg:px-8 py-8">
-       
-      <!-- Judul Halaman - Hapus jika tidak diperlukan di Gambar 1 --><!-- <h1 class="text-3xl md:text-4xl font-bold text-santri-hub-dark text-center my-6">Beasiswa Astra</h1> --><!-- Konten Utama: Grid 2 Kolom -->
       <div class="flex flex-col lg:flex-row gap-8">
-        <!-- Kolom Kiri (Detail Beasiswa) -->
-        <div class="w-full md:w-1/3 lg:w-1/3">
+        <div class="w-full md:w-1/4 lg:w-1/4">
           <div class="shadow-lg rounded-lg overflow-hidden">
-            <div class="bg-white relative h-34 p-4">
+            <div class="bg-white relative h-34">
               <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
 
               <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
@@ -142,10 +170,8 @@
               <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
             </div>
 
-            <!-- Konten Card -->
-            <div class="p-6">
-              <!-- Tombol-tombol Aksi -->
-              <div class="grid grid-cols-1 gap-4 mb-5">
+            <div class="pt-4">
+              <div class="grid grid-cols-1 gap-3 mb-5">
                 <a href="#" class="block w-full text-center bg-[#00505a] text-white font-semibold text-sm py-3 rounded-lg shadow hover:bg-teal-600 transition-colors">PANDUAN LENGKAP</a>
                 <a href="#" class="block w-full text-center bg-[#00505a] text-white font-semibold text-sm py-3 rounded-lg shadow hover:bg-teal-600 transition-colors">DAFTAR SEKARANG</a>
               </div>
@@ -154,13 +180,10 @@
                 Yuk Gabung Grup Beasiswa
               </a>
 
-              <!-- Info Pendaftaran & Fasilitas -->
               <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
                 <div class="flex flex-col gap-8 items-center text-center">
-                  <!-- Pendaftaran -->
                   <div>
                     <h3 class="text-xl font-semibold text-santri-hub-dark">Pendaftaran</h3>
-                    <!-- Garis dekoratif dan ikon -->
                     <div class="flex justify-center items-center gap-2 my-3">
                       <div class="w-16 h-px bg-gray-400"></div>
                       <i class="fa-solid fa-server text-gray-500"></i>
@@ -168,7 +191,6 @@
                     </div>
 
                     <div class="inline-grid grid-cols-[auto_auto_auto] gap-x-2 gap-y-1 text-sm text-left">
-                      <!-- Row 1 -->
                       <span class="flex items-center">
                         <i class="fa-solid fa-calendar-check text-santri-hub-teal w-5 mr-2"></i>
                         Mulai
@@ -176,7 +198,6 @@
                       <span>:</span>
                       <span>1 April 2025</span>
 
-                      <!-- Row 2 -->
                       <span class="flex items-center">
                         <i class="fa-solid fa-calendar-times text-santri-hub-red w-5 mr-2"></i>
                         Deadline
@@ -186,10 +207,8 @@
                     </div>
                   </div>
 
-                  <!-- Fasilitas -->
                   <div>
                     <h3 class="text-xl font-semibold text-santri-hub-dark">Fasilitas</h3>
-                    <!-- Garis dekoratif dan ikon -->
                     <div class="flex justify-center items-center gap-2 my-3">
                       <div class="w-16 h-px bg-gray-400"></div>
                       <i class="fa-solid fa-server text-gray-500"></i>
@@ -204,391 +223,111 @@
           </div>
         </div>
 
-        <!-- Kolom Kanan (Sidebar) -->
-        <div class="w-full md:w-2/3 lg:w-3/4 space-y-6">
-          
-          <!-- Card Deskripsi -->
-          <div class="bg-white shadow-lg rounded-lg p-6">
-  
-  <button id="description-toggle" class="flex justify-between items-center w-full text-left mb-3">
-    <h3 class="text-xl font-semibold text-santri-hub-dark">Deskripsi</h3>
-    <i class="fa-solid fa-circle-arrow-down text-santri-hub-teal transition-transform duration-300"></i>
-  </button>
-  
-  <div id="description-content" class="description-content">
-    <p class="text-gray-700 text-sm leading-relaxed mb-4">
-      <strong class="text-santri-hub-teal">SantriHub.id</strong> - Buat kamu mahasiswa aktif semester 4 & 6 di seluruh Universitas di Indonesia, beasiswa Astra 1st kembali hadir. Dengan mengikuti program ini, kamu berkesempatan
-      buat nyalurin ide dan inovasi dalam dunia bisnis lewat project nyata.
-    </p>
-    <p class="text-gray-700 text-sm leading-relaxed mb-4">
-      AstraIst merupakan program beasiswa dan pengembangan dari Astra bagi mahasiswa yang berlangsung selama 5 bulan. Mahasiswa akan mendapatkan pembekalan untuk pengembangan individu dan kelompok, mempelajari bisnis, hingga
-      menjadi Ambassador Astra.
-    </p>
-    <p class="text-gray-700 text-sm leading-relaxed">Selain itu, mahasiswa akan diajak berkontribusi langsung dengan memberikan solusi dan strategi dalam Real Project Improvement yang ada di Perusahaan Grup Astra.</p>
-  </div>
+        <div class="w-full md:w-1/3 lg:w-3/4 space-y-6">
+          <div class="accordion space-y-2">
+            <div>
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-santri-hub-teal text-white font-semibold py-3 px-5 rounded-lg hover:bg-teal-700 transition-colors">
+                <span>Deskripsi</span>
+                <i class="fa-solid fa-circle-arrow-down transition-transform duration-300 rotate-180"></i>
+              </button>
 
-</div>
+              <div class="accordion-content bg-white p-5 rounded-b-lg shadow open">
+                <p class="text-sm text-gray-700 ml-5">
+                  SantriHub.id - Buat kamu mahasiswa aktif semester 4 & 6 di seluruh Indonesia, beawsiswa Astra 1st kembali hadir. Dengan mengikuti program ini, kamu berkesempatan buat nyalurin ide dan inovasi dalam dunia bisnis lewat
+                  project nyata. Astra1st merupakan program beasiswa dan pengembangan dari Astra bagi mahasiswa yang berlangsung selama 5 bulan. Mahasiswa akan mendapatkan pembekalan untuk pengembangan individu dan kelompok, mempelajari
+                  bisnis, hingga menjadi Ambassador Astra. Selain itu, mahasiswa juga akan diajak berkontribusi secara langsung dengan memberikan solusi dan strategi dalam Real Project Improvement yang ada di Perusahaan Grup Astra.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-santri-hub-teal text-white font-semibold py-3 px-5 rounded-lg hover:bg-teal-700 transition-colors">
+                <span>Persyaratan Beasiswa</span>
+                <i class="fa-solid fa-circle-arrow-down transition-transform duration-300"></i>
+              </button>
 
-  <div class="accordion space-y-2">
-    
-    <div>
-      <button class="accordion-toggle flex justify-between items-center w-full text-left bg-santri-hub-teal text-white font-semibold py-3 px-5 rounded-lg hover:bg-teal-700 transition-colors">
-        <span>Persyaratan Beasiswa</span>
-        <i class="fa-solid fa-circle-arrow-down transition-transform duration-300"></i>
-      </button>
-      
-      <div class="accordion-content hidden bg-white p-5 rounded-b-lg shadow">
-        <p class="text-sm text-gray-700 font-semibold mb-2">Persyaratan :</p>
-        <ol class="list-decimal list-outside space-y-2 text-sm text-gray-700 ml-5">
-          <li>Mahasiswa S1 yang sedang menempuh semester 4 & 6 dan memiliki IPK &gt; 3.00</li>
-          <li>Memiliki prestasi non akademis, pengalaman organisasi, kepanitiaan, komunitas, ataupun magang</li>
-          <li>Tidak sedang menerima/menjalani beasiswa yang disertai program pengembangan atau project dari organisasi atau perusahaan lain</li>
-          <li>Berkomitmen penuh menjalani seluruh rangkaian program Astra1st mulai dari bulan Juni hingga November 2025</li>
-          <li>Bersedia menjadi Astra Ambassador dan mendukung kegiatan Astra di dalam maupun luar kampus</li>
-        </ol>
-      </div>
-    </div>
+              <div class="accordion-content hidden bg-white p-5 rounded-b-lg shadow">
+                <p class="text-sm text-gray-700 font-semibold mb-2">Persyaratan :</p>
+                <ol class="list-decimal list-outside space-y-2 text-sm text-gray-700 ml-5">
+                  <li>Mahasiswa S1 yang sedang menempuh semester 4 & 6 dan memiliki IPK &gt; 3.00</li>
+                  <li>Memiliki prestasi non akademis, pengalaman organisasi, kepanitiaan, komunitas, ataupun magang</li>
+                  <li>Tidak sedang menerima/menjalani beasiswa yang disertai program pengembangan atau project dari organisasi atau perusahaan lain</li>
+                  <li>Berkomitmen penuh menjalani seluruh rangkaian program Astra1st mulai dari bulan Juni hingga November 2025</li>
+                  <li>Bersedia menjadi Astra Ambassador dan mendukung kegiatan Astra di dalam maupun luar kampus</li>
+                </ol>
+              </div>
+            </div>
 
-    <div>
-      <button class="accordion-toggle flex justify-between items-center w-full text-left bg-santri-hub-teal text-white font-semibold py-3 px-5 rounded-lg hover:bg-teal-700 transition-colors">
-        <span>Benefit</span>
-        <i class="fa-solid fa-circle-arrow-down transition-transform duration-300"></i>
-      </button>
-      
-      <div class="accordion-content hidden bg-white p-5 rounded-b-lg shadow">
-        <p class="text-sm text-gray-700 mb-3">
-          Dengan mengikuti program Astra 1st, mahasiswa akan mendapatkan sejumlah benefit, diantaranya sebagai berikut:
-        </p>
-        <ul class="list-disc list-outside space-y-2 text-sm text-gray-700 ml-5">
-          <li>Beasiswa & Dana Proyek</li>
-          <li>Exposure proyek & bisnis</li>
-          <li>Pelatihan & pengembangan</li>
-          <li>Mentor dari Astra Group & pelatih dari Astra Career</li>
-        </ul>
-      </div>
-    </div>
+            <div>
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-santri-hub-teal text-white font-semibold py-3 px-5 rounded-lg hover:bg-teal-700 transition-colors">
+                <span>Benefit</span>
+                <i class="fa-solid fa-circle-arrow-down transition-transform duration-300"></i>
+              </button>
 
-    <div>
-      <button class="accordion-toggle flex justify-between items-center w-full text-left bg-santri-hub-teal text-white font-semibold py-3 px-5 rounded-lg hover:bg-teal-700 transition-colors">
-        <span>Tanggal Penting</span>
-        <i class="fa-solid fa-circle-arrow-down transition-transform duration-300"></i>
-      </button>
-      
-      <div class="accordion-content hidden bg-white p-5 rounded-b-lg shadow">
-        <p class="text-sm text-gray-700">
-          Program Astra 1st 2025 berlangsung selama periode Juni hingga November 2025. Untuk pendaftarannya kamu bisa mengunjugi halaman http://bit.ly/Astra1st-2025 yang dibuka hingga 31 Desember 2025
-        </p>
-      </div>
-    </div>
+              <div class="accordion-content hidden bg-white p-5 rounded-b-lg shadow">
+                <p class="text-sm text-gray-700 mb-3">Dengan mengikuti program Astra 1st, mahasiswa akan mendapatkan sejumlah benefit, diantaranya sebagai berikut:</p>
+                <ul class="list-disc list-outside space-y-2 text-sm text-gray-700 ml-5">
+                  <li>Beasiswa & Dana Proyek</li>
+                  <li>Exposure proyek & bisnis</li>
+                  <li>Pelatihan & pengembangan</li>
+                  <li>Mentor dari Astra Group & pelatih dari Astra Career</li>
+                </ul>
+              </div>
+            </div>
 
-    <div>
-      <button class="accordion-toggle flex justify-between items-center w-full text-left bg-santri-hub-teal text-white font-semibold py-3 px-5 rounded-lg hover:bg-teal-700 transition-colors">
-        <span>Info Lainnya</span>
-        <i class="fa-solid fa-circle-arrow-down transition-transform duration-300"></i>
-      </button>
-      
-      <div class="accordion-content hidden bg-white p-5 rounded-b-lg shadow">
-        <p class="text-sm text-gray-700 mb-3">
-          Mahasiswa Astra 1st terpilih akan memiki tanggung jawab yang mesti dijalani, seperti:
-        </p>
-        <ol class="list-decimal list-outside space-y-2 text-sm text-gray-700 ml-5">
-          <li>Menjalankan peran sebagai Astra Ambassador di lingkup kampus & luar kampus selama program berlangsung.</li>
-          <li>Mengikuti rangkaian kegiatan Astra 1st selama menjalankan program.</li>
-          <li>Memberikan kontribusi ide dan implementasi real project di perusahaan Grup Astra.</li>
-        </ol>
-      </div>
-    </div>
+            <div>
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-santri-hub-teal text-white font-semibold py-3 px-5 rounded-lg hover:bg-teal-700 transition-colors">
+                <span>Tanggal Penting</span>
+                <i class="fa-solid fa-circle-arrow-down transition-transform duration-300"></i>
+              </button>
+
+              <div class="accordion-content hidden bg-white p-5 rounded-b-lg shadow">
+                <p class="text-sm text-gray-700">
+                  Program Astra 1st 2025 berlangsung selama periode Juni hingga November 2025. Untuk pendaftarannya kamu bisa mengunjugi halaman http://bit.ly/Astra1st-2025 yang dibuka hingga 31 Desember 2025
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-santri-hub-teal text-white font-semibold py-3 px-5 rounded-lg hover:bg-teal-700 transition-colors">
+                <span>Info Lainnya</span>
+                <i class="fa-solid fa-circle-arrow-down transition-transform duration-300"></i>
+              </button>
+
+              <div class="accordion-content hidden bg-white p-5 rounded-b-lg shadow">
+                <p class="text-sm text-gray-700 mb-3">Mahasiswa Astra 1st terpilih akan memiki tanggung jawab yang mesti dijalani, seperti:</p>
+                <ol class="list-decimal list-outside space-y-2 text-sm text-gray-700 ml-5">
+                  <li>Menjalankan peran sebagai Astra Ambassador di lingkup kampus & luar kampus selama program berlangsung.</li>
+                  <li>Mengikuti rangkaian kegiatan Astra 1st selama menjalankan program.</li>
+                  <li>Memberikan kontribusi ide dan implementasi real project di perusahaan Grup Astra.</li>
+                </ol>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Disclaimer Box -->
       <div class="bg-gray-100 border border-gray-300 text-gray-600 text-sm p-5 rounded-lg mt-4">
-         <h3 class="font-bold">Disclaimer :</h3>
-          <p>
+        <h3 class="font-bold">Disclaimer :</h3>
+        <p>
           SantriHub.id adalah platform informasi beasiswa yang bertujuan untuk membantu kamu menemukan berbagai peluang. Kami bukan penyelenggara beasiswa dan tidak memungut biaya apapun dari pendaftar. Informasi beasiswa yang ditampilkan
           bersumber dari pihak ketiga (penyelenggara resmi beasiswa) dan hanya bertujuan untuk mempermudah akses informasi beasiswa. Kami menyarankan kamu selalu memeriksa keabsahan dan persyaratan beasiswa dari sumber resminya. Harap
-          berhati-hati terhadap penipuan yang mengatasnamakan SantriHub.id.</p>
-        </div>
+          berhati-hati terhadap penipuan yang mengatasnamakan SantriHub.id.
+        </p>
       </div>
-
-      <section>
-        <div class="w-full relative p-6">
-          <!-- Gambar untuk HP -->
-          <img src="img/banner2.png" alt="Santri Hub Mobile" class="block md:hidden w-full px-2 py-2 mx-auto animate-float-normal" />
-
-          <!-- Gambar untuk Laptop -->
-          <img src="img/banner.png" alt="Santri Hub Desktop" class="hidden md:block mx-auto max-w-8xl w-full rounded-lg shadow-lg object-cover animate-float-normal" />
-        </div>
-      </section>
-
-      <!-- Beasiswa Lainnya -->
-      <section class="mt-12">
-        <h2 class="text-3xl font-bold text-santri-hub-dark mb-6">Beasiswa Lainnya</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" aria-label="Daftar Beasiswa Lainnya">
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-2 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <!-- Diubah dari mb-4 ke py-4 -->
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a]  text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Mutual+ (S1) </h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a></a>
-
-          <!-- Kartu 4: Paragon -->
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-2 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <!-- Diubah dari mb-4 ke py-4 -->
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a]  text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Mutual+ (S1)</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <!-- Kartu 5: Mutual+ -->
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-2 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <!-- Diubah dari mb-4 ke py-4 -->
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a]  text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Mutual+ (S1)</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <!-- Kartu 6: Beasiswa Juara -->
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-2 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <!-- Diubah dari mb-4 ke py-4 -->
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a]  text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Mutual+ (S1)</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <!-- Kartu 7: Cendekia BAZNAS -->
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-2 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <!-- Diubah dari mb-4 ke py-4 -->
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a]  text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Mutual+ (S1)</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <!-- Kartu 8: Patriot -->
-         <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-2 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <!-- Diubah dari mb-4 ke py-4 -->
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a]  text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Mutual+ (S1)</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-2 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <!-- Diubah dari mb-4 ke py-4 -->
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a]  text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Mutual+ (S1)</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#" class="card-fade-in block rounded-lg shadow-lg overflow-hidden transform transition-transform hover:scale-105 group border border-gray-100 bg-white">
-            <div class="relative h-34 p-4">
-              <img src="img/Beasiswa-Ajinomoto.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
-
-              <span class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
-              <span class="absolute top-0 right-0 bg-blue-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-bl-xl z-10"> Dalam Negeri </span>
-
-              <span class="absolute bottom-2 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
-              <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
-            </div>
-
-            <div class="grid grid-rows-[auto_1fr] flex-grow">
-              <div class="flex justify-center items-center gap-3 text-xs py-4">
-                <!-- Diubah dari mb-4 ke py-4 -->
-                <div class="flex items-center gap-1.5 bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-regular fa-calendar"></i>
-                  <span>7 Aug 2025</span>
-                </div>
-                <div class="flex items-center gap-1.5 bg-red-100 text-red-700 px-2 py-1 rounded-md font-medium">
-                  <i class="fa-solid fa-calendar-xmark"></i>
-                  <span>30 Aug 2025</span>
-                </div>
-              </div>
-              <div class="bg-[#00505a]  text-white rounded-md p-5 mx-4 mb-4 text-center flex flex-col flex-grow justify-center">
-                <h3 class="font-bold text-base">Beasiswa Mutual+ (S1)</h3>
-                <div class="flex justify-center items-center gap-2 mt-1">
-                  <span class="text-sm font-light">Indonesia</span>
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-      </section>
     </main>
+    <section>
+      <div class="w-full relative p-6">
+        <img src="img/banner2.png" alt="Santri Hub Mobile" class="block md:hidden w-full px-2 py-2 mx-auto animate-float-normal" />
+
+        <img src="img/banner.png" alt="Santri Hub Desktop" class="hidden md:block mx-auto max-w-6xl w-full rounded-lg shadow-lg object-cover animate-float-normal" />
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="max-w-6xl mx-auto text-3xl font-bold text-santri-hub-dark mb-6">Beasiswa Lainnya</h2>
+
+      <div id="beasiswa-grid" class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" aria-label="Daftar Beasiswa Lainnya"></div>
+    </section>
 
     <footer class="bg-[#00505a] text-white mt-4">
       <div class="container mx-auto px-4 lg:px-8 py-16">
@@ -619,21 +358,17 @@
               <li><a href="#" class="text-gray-400 hover:text-white">Kebijakan Privasi</a></li>
             </ul>
           </div>
-          <!-- Kolom 4: Subscribe & Media Sosial (MODIFIKASI DI SINI) -->
           <div>
             <h4 class="text-lg font-semibold">Subscribe</h4>
             <p class="mt-4 text-gray-400">Dapatkan info terbaru langsung di email Anda.</p>
             <div class="mt-4 flex">
               <input type="email" placeholder="Email Anda" class="w-full bg-gray-700 text-white px-4 py-2 rounded-l-md focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              <!-- Mengganti bg-custom-teal dengan bg-teal-600 dan hover:bg-teal-700 -->
               <button class="bg-teal-600 text-white px-4 py-2 rounded-r-md hover:bg-teal-700 transition-colors">Kirim</button>
             </div>
 
-            <!-- Bagian Ikon Media Sosial Baru Ditambahkan Di Sini -->
             <div class="mt-6">
               <h5 class="text-lg font-semibold mb-3">Ikuti Kami</h5>
               <div class="flex space-x-5">
-                <!-- Facebook -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
                   <span class="sr-only">Facebook</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -644,7 +379,6 @@
                     />
                   </svg>
                 </a>
-                <!-- Instagram -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
                   <span class="sr-only">Instagram</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -655,7 +389,6 @@
                     />
                   </svg>
                 </a>
-                <!-- Twitter -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter">
                   <span class="sr-only">Twitter</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -664,7 +397,6 @@
                     />
                   </svg>
                 </a>
-                <!-- LinkedIn -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
                   <span class="sr-only">LinkedIn</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -675,7 +407,6 @@
                     />
                   </svg>
                 </a>
-                <!-- TikTok -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="TikTok">
                   <span class="sr-only">TikTok</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -684,7 +415,6 @@
                     />
                   </svg>
                 </a>
-                <!-- YouTube -->
                 <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
                   <span class="sr-only">YouTube</span>
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -705,53 +435,350 @@
         </div>
       </div>
     </footer>
-    <!-- ===== AKHIR FOOTER ===== --><!-- JavaScript untuk fungsionalitas -->
+
     <script>
-  // Menunggu sampai seluruh dokumen HTML selesai dimuat
-  document.addEventListener('DOMContentLoaded', function () {
-    
-    // --- Logika untuk Accordion (INI YANG DIPERBAIKI) ---
-    const accordionToggles = document.querySelectorAll('.accordion-toggle');
+      // --- 1. Data Beasiswa Anda ---
+      const beasiswaData = [
+        {
+          nama: "Beasiswa Astra",
+          img: "img/Beasiswa-AStra-1.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "1 Apr 2026",
+          tanggalSelesai: "31 Dec 2026",
+          jenjang: "S1",
+          views: "3.2k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "Beasiswa Gongbu",
+          img: "img/Beasiswa-Gongbu.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "26 Agu 2025",
+          tanggalSelesai: "30 Nov 2025",
+          jenjang: "SMA, D1, D2, D4, S1, S2",
+          views: "3.9k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "KIP Kuliah",
+          img: "img/KIP-Kuliah.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "4 Feb 2026",
+          tanggalSelesai: "31 Okt 2026",
+          jenjang: "D4/S1",
+          views: "2.8k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "Beasiswa Ajinomoto",
+          img: "img/Beasiswa-Ajinomoto.png",
+          kategori: "Luar Negeri",
+          tanggalMulai: "3 Jan 2025",
+          tanggalSelesai: "9 Mar 2025",
+          jenjang: "S1",
+          views: "1.5k",
+          negara: "Jepang",
+        },
+        {
+          nama: "Beasiswa Cahaya Prestasi",
+          img: "img/Beasiswa-Cahaya-Prestasi.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "21 Jun 2025",
+          tanggalSelesai: "01 Des 2025",
+          jenjang: "SD, SMP, SMA, D4, S1",
+          views: "1.5k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "Beasiswa Cipta Pelita",
+          img: "img/Beasiswa-Cipta-Pelita.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "28 Jul 2025",
+          tanggalSelesai: "31 Okt 2025",
+          jenjang: "SMA, D1, D2, D3, D4, S1, S2",
+          views: "5.1k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "Beasiswa DMH Academy",
+          img: "img/Beasiswa-DMH-Academy.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "31 Jul 2025",
+          tanggalSelesai: "31 Okt 2025",
+          jenjang: "SMP, SMA, D3, D4, S1",
+          views: "10.5k",
+          negara: "Indonesia",
+        },
+        {
+          nama: "Beasiswa Eduzi",
+          img: "img/Beasiswa-Eduzi.png",
+          kategori: "Dalam Negeri",
+          tanggalMulai: "10 Agu 2025",
+          tanggalSelesai: "30 Nov 2025",
+          jenjang: "SMA, D3, D4, S1",
+          views: "4.2k",
+          negara: "Indonesia",
+        },
+      ];
 
-    accordionToggles.forEach(toggle => {
-      toggle.addEventListener('click', function () {
-        const parentDiv = this.parentElement; 
-        const content = parentDiv.querySelector('.accordion-content'); 
-        const icon = this.querySelector('i');
+      // --- 2. Fungsi Helper (Peta Bendera & Parser Tanggal) ---
+      const flagMap = {
+        Indonesia: "id",
+        Indoenesia: "id",
+        Jepang: "jp",
+      };
 
-        // 1. Toggle ikon (Ini sudah benar)
-        if (icon) {
-          icon.classList.toggle('rotate-180');
+      function getFlagCode(negara) {
+        return flagMap[negara] || "xx"; // 'xx' adalah kode bendera default
+      }
+
+      // (CATATAN: Hari ini diset ke 15 November 2025 untuk demo)
+      // Ganti ini ke 'new Date()' untuk tanggal hari ini yang sebenarnya
+      const today = new Date("2025-11-15T10:00:00");
+      // const today = new Date();
+
+      today.setHours(0, 0, 0, 0);
+
+      const threeMonthsFromNow = new Date(today);
+      threeMonthsFromNow.setMonth(today.getMonth() + 3);
+      threeMonthsFromNow.setHours(0, 0, 0, 0);
+
+      const monthNameToIndex = {
+        Jan: 0,
+        Feb: 1,
+        Mar: 2,
+        Apr: 3,
+        Mei: 4,
+        Jun: 5,
+        Jul: 6,
+        Agu: 7,
+        Aug: 7, // Ditambahkan 'Aug'
+        Sep: 8,
+        Okt: 9,
+        Nov: 10,
+        Des: 11,
+        Januari: 0,
+        Februari: 1,
+        Maret: 2,
+        April: 3,
+        Juni: 5,
+        Juli: 6,
+        Agustus: 7,
+        September: 8,
+        Oktober: 9,
+        November: 10,
+        Desember: 11,
+      };
+
+      function parseDate(dateString) {
+        if (!dateString) return null;
+        const parts = dateString.split(" ");
+        if (parts.length < 3) return null;
+        const day = parseInt(parts[0], 10);
+        const monthIndex = monthNameToIndex[parts[1]];
+        const year = parseInt(parts[2], 10);
+        if (!isNaN(day) && monthIndex !== undefined && !isNaN(year)) {
+          return new Date(year, monthIndex, day);
         }
-        
-        // 2. Toggle kelas '.open' agar sesuai dengan CSS animasi Anda
-        if (content) {
-          // GANTI DARI "style.display" MENJADI "classList.toggle"
-          content.classList.toggle('open');
+        return null;
+      }
+
+      // --- 3. Logika Proses dan Urutkan Data ---
+      const statusPriority = {
+        Buka: 1,
+        Segera: 2,
+        Tutup: 3,
+      };
+
+      const processedBeasiswaData = beasiswaData
+        .map((item) => {
+          const startDate = parseDate(item.tanggalMulai);
+          const endDate = parseDate(item.tanggalSelesai);
+          let dynamicStatus = "Tutup"; // Default
+
+          if (startDate && endDate) {
+            if (today >= startDate && today <= endDate) {
+              dynamicStatus = "Buka";
+            } else if (today < startDate && startDate <= threeMonthsFromNow) {
+              dynamicStatus = "Segera";
+            }
+          }
+          return { ...item, startDate, endDate, dynamicStatus };
+        })
+        .sort((a, b) => {
+          // Urutkan berdasarkan status (Buka -> Segera -> Tutup)
+          const priorityA = statusPriority[a.dynamicStatus];
+          const priorityB = statusPriority[b.dynamicStatus];
+          if (priorityA !== priorityB) {
+            return priorityA - priorityB;
+          }
+          // Jika statusnya sama, urutkan berdasarkan tanggal mulai
+          if (a.startDate && b.startDate) {
+            if (a.startDate.getTime() !== b.startDate.getTime()) {
+              return a.startDate - b.startDate;
+            }
+          }
+          // Jika tanggal mulai juga sama, urutkan berdasarkan tanggal selesai
+          if (a.endDate && b.endDate) {
+            return a.endDate - b.endDate;
+          }
+          return 0;
+        });
+
+      // --- 4. DOM Element (Hanya Container Beasiswa) ---
+      // Ini adalah ID yang Anda tambahkan ke "Beasiswa Lainnya"
+      const beasiswaContainer = document.getElementById("beasiswa-grid");
+
+      // --- 5. Fungsi Render Utama ---
+      function renderBeasiswa() {
+        // Cek jika container-nya ada di halaman ini
+        if (!beasiswaContainer) {
+          // console.log("Container #beasiswa-grid tidak ada di halaman ini.");
+          return; // Berhenti jika tidak ada container
         }
+
+        beasiswaContainer.innerHTML = ""; // Kosongkan container
+
+        if (processedBeasiswaData.length === 0) {
+          beasiswaContainer.innerHTML = `<p class="text-center text-gray-500 col-span-full">Tidak ada beasiswa ditemukan.</p>`;
+          return;
+        }
+
+        // Loop melalui data yang sudah diurutkan dan render
+        processedBeasiswaData.forEach((item, index) => {
+          const kategoriColor = item.kategori === "Dalam Negeri" ? "bg-blue-800" : "bg-orange-600";
+
+          // Logika Warna: Buka=Biru, Segera=Kuning, Tutup=Merah
+          const statusColor = item.dynamicStatus === "Buka" ? "bg-blue-700 text-white" : item.dynamicStatus === "Segera" ? "bg-yellow-400 text-black" : "bg-red-500 text-white";
+
+          const flagCode = getFlagCode(item.negara);
+
+          const html = `
+            <a href="#" class="card-fade-in bg-white rounded-lg shadow-md overflow-hidden font-sans transition-transform duration-300 hover:-translate-y-2 flex flex-col h-full" style="animation-delay: ${index * 100}ms; opacity: 0;">
+              <div class="relative h-40 "> 
+                <img src="${item.img}" alt="Logo ${item.nama}" class="h-full w-full "> 
+                
+                <span class="absolute top-0 left-0 ${statusColor} text-[11px] font-bold px-3 py-1.5 rounded-br-xl z-10">${item.dynamicStatus}</span>
+                <span class="absolute top-0 right-0 ${kategoriColor} text-white text-[11px] font-bold px-3 py-1.5 rounded-bl-xl z-10">${item.kategori}</span>
+                <span class="absolute bottom-1.5 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">${item.jenjang}</span>
+                <div class="absolute bottom-1.5 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>${item.views}</span></div>
+              </div>
+              
+              <div class="grid grid-rows-[auto_1fr] flex-grow">
+                <div class="flex justify-center items-center gap-1 text-xs px-5 py-2">
+                  <div class="flex items-center gap-1 bg-blue-100 text-blue-700 px-1 py-1 rounded-md font-medium">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>${item.tanggalMulai}</span>
+                  </div>
+                  <div class="flex items-center gap-1 bg-red-100 text-red-700 px-1 py-1 rounded-md font-medium">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    <span>${item.tanggalSelesai}</span>
+                  </div>
+                </div>
+                <div class="bg-[#00505a] text-white p-1 text-center flex flex-col justify-center">
+                  <h3 class="font-bold text-base">${item.nama}</h3>
+                  <div class="flex justify-center items-center gap-2 mt-1">
+                    <span class="fi fi-${flagCode} text-xs"></span> 
+                    <span class="text-sm font-light">${item.negara}</span>
+                  </div>
+                </div>
+              </div>
+            </a>`;
+          beasiswaContainer.innerHTML += html;
+        });
+      }
+
+      // --- 6. Menjalankan Script (DIGABUNG) ---
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Bagian 1: Jalankan render beasiswa ---
+        renderBeasiswa();
+
+        // --- Logika untuk Menu Mobile (dari file Anda) ---
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        if (menuBtn && mobileMenu) {
+          menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+            if (mobileMenu.classList.contains("hidden")) {
+              menuBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>`;
+            } else {
+              menuBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            }
+          });
+        }
+
+        // --- Logika untuk Animasi Card (Saat Load) ---
+        window.addEventListener("load", () => {
+          const cards = document.querySelectorAll(".card-fade-in");
+          cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 100}ms`;
+          });
+        });
+
+        // --- LOGIKA BARU UNTUK DESKRIPSI & ACCORDION (SALING MENUTUP) ---
+
+        // 1. Ambil semua elemen
+        const descToggle = document.getElementById("description-toggle");
+        const descContent = document.getElementById("description-content");
+        const descIcon = descToggle ? descToggle.querySelector("i") : null;
+        const allAccordionToggles = document.querySelectorAll(".accordion-toggle");
+
+        // 2. Buat fungsi untuk menutup SEMUA item
+        function closeAllItems() {
+          // Tutup deskripsi
+          if (descContent && descContent.classList.contains("expanded")) {
+            descContent.classList.remove("expanded");
+            if (descIcon) descIcon.classList.remove("rotate-180");
+          }
+          // Tutup semua accordion
+          allAccordionToggles.forEach((t) => {
+            const content = t.parentElement.querySelector(".accordion-content");
+            const icon = t.querySelector("i");
+            if (content && content.classList.contains("open")) {
+              content.classList.remove("open");
+              if (icon) icon.classList.remove("rotate-180");
+            }
+          });
+        }
+
+        // 3. Tambahkan listener ke Tombol Deskripsi
+        if (descToggle && descContent) {
+          descToggle.addEventListener("click", function () {
+            // Cek apakah item ini tadinya terbuka
+            const wasOpen = descContent.classList.contains("expanded");
+
+            // Selalu tutup semua item
+            closeAllItems();
+
+            // Jika tadinya tertutup, buka item ini
+            if (!wasOpen) {
+              descContent.classList.add("expanded");
+              if (descIcon) descIcon.classList.add("rotate-180");
+            }
+          });
+        }
+
+        // 4. Tambahkan listener ke Tombol Accordion Lainnya
+        allAccordionToggles.forEach((toggle) => {
+          toggle.addEventListener("click", function () {
+            const content = this.parentElement.querySelector(".accordion-content");
+            const icon = this.querySelector("i");
+
+            // Cek apakah item ini tadinya terbuka
+            const wasOpen = content.classList.contains("open");
+
+            // Selalu tutup semua item
+            closeAllItems();
+
+            // Jika tadinya tertutup, buka item ini
+            if (!wasOpen) {
+              content.classList.add("open");
+              if (icon) icon.classList.add("rotate-180");
+            }
+          });
+        });
       });
-    });
-
-    
-    // --- Logika untuk Card Deskripsi (Ini juga diperbarui agar sesuai CSS) ---
-    const descToggle = document.getElementById('description-toggle');
-    const descContent = document.getElementById('description-content');
-    
-    if (descToggle && descContent) {
-      const descIcon = descToggle.querySelector('i');
-
-      descToggle.addEventListener('click', function() {
-        // 1. Toggle ikon deskripsi
-        if (descIcon) {
-          descIcon.classList.toggle('rotate-180');
-        }
-        
-        // 2. Toggle kelas '.expanded' agar sesuai dengan CSS animasi Anda
-        descContent.classList.toggle('expanded');
-      });
-    }
-
-  });
-</script>
+    </script>
   </body>
 </html>
